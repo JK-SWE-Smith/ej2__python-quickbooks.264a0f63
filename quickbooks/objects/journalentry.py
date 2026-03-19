@@ -50,7 +50,8 @@ class JournalEntryLine(DetailLine):
         self.JournalEntryLineDetail = None
 
 
-class JournalEntry(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity, LinkedTxnMixin):
+class JournalEntry(DeleteMixin, QuickbooksManagedObject,
+    QuickbooksTransactionEntity, LinkedTxnMixin):
     """
     QBO definition: Journal Entry is a transaction in which:
         - There are at least two parts - a Debit and a Credit - called distribution lines.
@@ -60,36 +61,20 @@ class JournalEntry(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEn
         When you record a transaction with Journal Entry, the QBO UI labels the transaction as JRNL in a
         register and General Journal on reports that list transactions.
     """
-
-    class_dict = {
-        "TxnTaxDetail": TxnTaxDetail,
-        "CurrencyRef": Ref,
-    }
-
-    list_dict = {
-        "Line": DetailLine
-    }
-
-    detail_dict = {
-        "DescriptionOnly": DescriptionOnlyLine,
-        "JournalEntryLineDetail": JournalEntryLine
-    }
-
-    qbo_object_name = "JournalEntry"
+    class_dict = {'TxnTaxDetail': TxnTaxDetail, 'CurrencyRef': Ref}
+    list_dict = {'Line': DetailLine}
+    detail_dict = {'DescriptionOnly': DescriptionOnlyLine,
+        'JournalEntryLineDetail': JournalEntryLine}
+    qbo_object_name = 'JournalEntry'
 
     def __init__(self):
         super(JournalEntry, self).__init__()
-        self.Adjustment = False
-        self.TxnDate = ""
-        # self.TxnSource = ""
         self.DocNumber = ""
-        self.PrivateNote = ""
-        self.TotalAmt = 0
-        self.ExchangeRate = 1
+        self.TxnDate = ""
         self.Line = []
+        self.PrivateNote = ""
         self.TxnTaxDetail = None
-
         self.CurrencyRef = None
 
     def __str__(self):
-        return str(self.TotalAmt)
+        return "JournalEntry {}".format(self.DocNumber)
