@@ -353,7 +353,7 @@ class QuickBooks(object):
             raise exceptions.QuickbooksException('No session')
 
         url = "{0}/company/{1}/{2}/{3}/pdf".format(
-            self.api_url, self.company_id, qbbo.lower(), item_id)
+            self.api_url, self.company_id, qbbo, item_id)
 
         headers = {
             'Content-Type': 'application/pdf',
@@ -366,7 +366,6 @@ class QuickBooks(object):
         if response.status_code != httplib.OK:
 
             if response.status_code == httplib.UNAUTHORIZED:
-                # Note that auth errors have different result structure which can't be parsed by handle_exceptions()
                 raise exceptions.AuthorizationException(
                     "Application authentication failed", error_code=response.status_code, detail=response.text)
 
