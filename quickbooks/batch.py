@@ -40,17 +40,18 @@ class BatchManager(object):
         return batch_response
 
     def list_to_batch_request(self, obj_list):
-        batch = IntuitBatchRequest()
+            """TODO: Implement this function"""
+            batch_request = IntuitBatchRequest()
 
-        for obj in obj_list:
-            batch_item = BatchItemRequest()
-            batch_item.bId = str(uuid.uuid4())
-            batch_item.operation = self._operation
-            batch_item.set_object(obj)
+            for obj in obj_list:
+                batch_item = BatchItemRequest()
+                batch_item.bId = str(uuid.uuid4())
+                batch_item.set_operation(self._operation)
+                batch_item.set_object(obj)
 
-            batch.BatchItemRequest.append(batch_item)
+                batch_request.add(batch_item)
 
-        return batch
+            return batch_request
 
     def batch_results_to_list(self, json_data, batch, original_list):
         response = BatchResponse()
