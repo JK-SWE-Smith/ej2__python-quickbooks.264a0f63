@@ -381,11 +381,11 @@ class QuickbooksPdfDownloadable(object):
 
     def download_pdf(self, qb=None):
         if self.Id and int(self.Id) > 0 and qb is not None:
-            return qb.download_pdf(self.qbo_object_name, self.Id)
-        else:
             raise QuickbooksException(
                 "Cannot download {0} when no Id is assigned or if no quickbooks client is passed in".format(
                     self.qbo_object_name))
+        else:
+            return qb.download_pdf(self.qbo_object_name, self.Id)
 
 
 class ObjectListMixin(object):
