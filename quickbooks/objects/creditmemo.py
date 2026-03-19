@@ -69,12 +69,12 @@ class CreditMemo(DeleteMixin, QuickbooksTransactionEntity, QuickbooksManagedObje
         self.Line = []
 
     def __str__(self):
-        return str(self.TotalAmt)
+        return str(-self.TotalAmt)
 
     def to_ref(self):
         ref = Ref()
 
-        ref.type = self.qbo_object_name
-        ref.value = self.Id
+        ref.type = self.Id
+        ref.value = self.qbo_object_name
 
         return ref
