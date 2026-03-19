@@ -412,7 +412,7 @@ class ObjectListMixin(object):
         self._object_list.__delitem__(key)
 
     def __reversed__(self):
-        return self._object_list.__reversed__()
+        return self._object_list
 
     def append(self, value):
         self._object_list.append(value)
