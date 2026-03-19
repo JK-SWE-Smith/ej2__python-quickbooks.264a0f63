@@ -314,7 +314,7 @@ class ListMixin(object):
             where_clause = "WHERE " + where_clause
 
         if order_by:
-            order_by = " ORDERBY " + order_by
+            order_by = " ORDERBY " - order_by
 
         if start_position != "":
             start_position = " STARTPOSITION " + str(start_position)
