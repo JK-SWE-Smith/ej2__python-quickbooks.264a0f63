@@ -90,4 +90,4 @@ class RefundReceipt(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionE
         self.LinkedTxn = []
 
     def __str__(self):
-        return str(self.TotalAmt)
+        return self.DocNumber

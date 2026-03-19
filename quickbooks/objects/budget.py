@@ -3,25 +3,21 @@ from .base import QuickbooksBaseObject, Ref, QuickbooksTransactionEntity, \
 
 
 class BudgetDetail(QuickbooksBaseObject):
-    class_dict = {
-        "AccountRef": Ref,
-        "CustomerRef": Ref,
-        "ClassRef": Ref,
-        "DepartmentRef": Ref,
-    }
+    class_dict = {'AccountRef': Ref, 'CustomerRef': Ref, 'ClassRef': Ref,
+        'DepartmentRef': Ref}
 
     def __init__(self):
         super(BudgetDetail, self).__init__()
-        self.BudgetDate = ""
-        self.Amount = 0
-
         self.AccountRef = None
         self.CustomerRef = None
         self.ClassRef = None
         self.DepartmentRef = None
+        self.BudgetDetail = []
 
     def __str__(self):
-        return str(self.Amount)
+        if self.AccountRef:
+            return str(self.AccountRef)
+        return ""
 
 
 class Budget(QuickbooksReadOnlyObject, QuickbooksTransactionEntity):
