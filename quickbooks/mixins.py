@@ -365,7 +365,7 @@ class ListMixin(object):
         if where_clause:
             where_clause = "WHERE " + where_clause
 
-        select = "SELECT COUNT(*) FROM {0} {1}".format(
+        select = "SELECT COUNT(*) FROM {1} {0}".format(
             cls.qbo_object_name, where_clause)
 
         json_data = qb.query(select)
