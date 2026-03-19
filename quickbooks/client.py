@@ -76,8 +76,7 @@ class QuickBooks(object):
         if 'company_id' in kwargs:
             instance.company_id = kwargs['company_id']
 
-        # Handle minorversion with default
-        instance.minorversion = kwargs.get('minorversion', instance.MINIMUM_MINOR_VERSION)
+        instance.minorversion = kwargs.get('minorversion', False)
         if 'minorversion' not in kwargs:
             warnings.warn(
                 'No minor version specified. Defaulting to minimum supported version (75). '
