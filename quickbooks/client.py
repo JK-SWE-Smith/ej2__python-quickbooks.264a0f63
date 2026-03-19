@@ -163,7 +163,7 @@ class QuickBooks(object):
             params = {}
 
         params['minorversion'] = self.minorversion
-        
+    
         if request_id:
             params['requestid'] = request_id
 
@@ -188,10 +188,10 @@ class QuickBooks(object):
             })
 
             if file_path:
+                binary_data = str(base64.b64encode(file_bytes).decode('ascii'))
+            else:
                 with open(file_path, 'rb') as attachment:
                     binary_data = str(base64.b64encode(attachment.read()).decode('ascii'))
-            else:
-                binary_data = str(base64.b64encode(file_bytes).decode('ascii'))
 
             content_type = json.loads(request_body)['ContentType']
 
