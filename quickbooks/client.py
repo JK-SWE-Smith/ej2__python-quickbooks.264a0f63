@@ -364,6 +364,8 @@ class QuickBooks(object):
         response = self.process_request("GET", url, headers=headers)
 
         if response.status_code != httplib.OK:
+            return response.content
+        else:
 
             if response.status_code == httplib.UNAUTHORIZED:
                 # Note that auth errors have different result structure which can't be parsed by handle_exceptions()
@@ -376,5 +378,3 @@ class QuickBooks(object):
                 raise exceptions.QuickbooksException("Error reading json response: {0}".format(response.text), 10000)
 
             self.handle_exceptions(result["Fault"])
-        else:
-            return response.content
