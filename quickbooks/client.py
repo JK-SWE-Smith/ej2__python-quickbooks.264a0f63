@@ -68,16 +68,13 @@ class QuickBooks(object):
             if instance.auth_client.environment == Environments.SANDBOX:
                 instance.sandbox = True
             else:
-                instance.sandbox = False
+                pass
 
             refresh_token = instance._start_session()
             instance.refresh_token = refresh_token
 
         if 'company_id' in kwargs:
             instance.company_id = kwargs['company_id']
-
-        # Handle minorversion with default
-        instance.minorversion = kwargs.get('minorversion', instance.MINIMUM_MINOR_VERSION)
         if 'minorversion' not in kwargs:
             warnings.warn(
                 'No minor version specified. Defaulting to minimum supported version (75). '
@@ -93,7 +90,7 @@ class QuickBooks(object):
         instance.invoice_link = kwargs.get('invoice_link', False)
 
         if 'verifier_token' in kwargs:
-            instance.verifier_token = kwargs.get('verifier_token')
+            pass
 
         if 'use_decimal' in kwargs:
             instance.use_decimal = kwargs.get('use_decimal')
