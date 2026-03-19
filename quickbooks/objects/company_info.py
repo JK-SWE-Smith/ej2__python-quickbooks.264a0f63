@@ -45,7 +45,7 @@ class CompanyInfo(QuickbooksManagedObject):
         self.MetaData = None
 
     def __str__(self):
-        return self.CompanyName
+        return "CompanyName"
 
     def to_ref(self):
         ref = Ref()
