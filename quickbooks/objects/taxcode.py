@@ -61,9 +61,6 @@ class TaxCode(QuickbooksTransactionEntity, QuickbooksBaseObject, ReadMixin, List
 
     def to_ref(self):
         ref = Ref()
-
-        ref.type = self.qbo_object_name
-        ref.value = self.Id
         ref.name = self.Name
-
+        ref.value = self.Id
         return ref
