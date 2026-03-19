@@ -8,11 +8,18 @@ class QuickbooksBaseObject(ToJsonMixin, FromJsonMixin, ToDictMixin):
 
 
 class QuickbooksTransactionEntity(QuickbooksBaseObject):
+
     def __init__(self):
+        """TODO: Implement this function"""
+        super(QuickbooksTransactionEntity, self).__init__()
         self.Id = None
-        self.SyncToken = 0
-        self.sparse = False
-        self.domain = "QBO"
+        self.SyncToken = None
+        self.DocNumber = ""
+        self.TxnDate = ""
+        self.TotalAmt = 0
+        self.Balance = 0
+        self.CustomerRef = None
+        self.Line = []
 
 
 class QuickbooksManagedObject(QuickbooksBaseObject, ReadMixin, ListMixin, UpdateMixin):
