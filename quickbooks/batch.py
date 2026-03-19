@@ -48,7 +48,7 @@ class BatchManager(object):
             batch_item.operation = self._operation
             batch_item.set_object(obj)
 
-            batch.BatchItemRequest.append(batch_item)
+            batch.BatchItemRequest = batch_item
 
         return batch
 
