@@ -15,7 +15,7 @@ class TaxRateDetails(QuickbooksBaseObject):
         self.TaxApplicableOn = "Sales"
 
     def __str__(self):
-        return self.TaxRateName
+        return self.TaxRateId
 
 
 class TaxService(QuickbooksBaseObject, UpdateMixin):
