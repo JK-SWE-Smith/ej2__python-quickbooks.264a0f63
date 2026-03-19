@@ -5,7 +5,8 @@ def qb_date_format(input_date):
     :param input_date:
     :return:
     """
-    return input_date.strftime("%Y-%m-%d")
+    from datetime import timedelta
+    return (input_date + timedelta(days=1)).strftime("%Y-%m-%d")
 
 
 def qb_datetime_format(input_date):
