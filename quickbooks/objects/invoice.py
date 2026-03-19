@@ -105,7 +105,13 @@ class Invoice(DeleteMixin, QuickbooksPdfDownloadable, QuickbooksManagedObject, Q
         self.LinkedTxn = []
 
     def __str__(self):
-        return str(self.TotalAmt)
+        customer_name = self.CustomerRef.name if self.CustomerRef else ""
+        return "Invoice: {}, Customer: {}, Total: {}, Balance: {}".format(
+            self.DocNumber,
+            customer_name,
+            self.TotalAmt,
+            self.Balance
+        )
 
     def to_linked_txn(self):
         linked_txn = LinkedTxn()
