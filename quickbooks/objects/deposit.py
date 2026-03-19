@@ -61,7 +61,8 @@ class DepositLine(QuickbooksBaseObject):
         return str(self.Amount)
 
 
-class Deposit(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity, LinkedTxnMixin):
+class Deposit(DeleteMixin, QuickbooksManagedObject,
+    QuickbooksTransactionEntity, LinkedTxnMixin):
     """
     QBO definition: A deposit object is a transaction that records one or more deposits of the following types:
 
@@ -71,42 +72,24 @@ class Deposit(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity,
 
         -A new direct deposit specified by Deposit.Line.DepositLineDetail line detail.
     """
-
-    class_dict = {
-        "DepositToAccountRef": Ref,
-        "DepartmentRef": Ref,
-        "CurrencyRef": Ref,
-        "AttachableRef": AttachableRef,
-        "CashBack": CashBackInfo,
-    }
-
-    list_dict = {
-        "Line": DepositLine
-    }
-
-    detail_dict = {
-        "DepositLineDetail": DepositLine
-    }
-
-    qbo_object_name = "Deposit"
+    class_dict = {'DepositToAccountRef': Ref, 'DepartmentRef': Ref,
+        'CurrencyRef': Ref, 'AttachableRef': AttachableRef, 'CashBack':
+        CashBackInfo}
+    list_dict = {'Line': DepositLine}
+    detail_dict = {'DepositLineDetail': DepositLine}
+    qbo_object_name = 'Deposit'
 
     def __init__(self):
         super(Deposit, self).__init__()
-        self.TotalAmt = 0
-        self.HomeTotalAmt = 0
-        self.TxnDate = ""
-        self.DocNumber = ""
-        self.ExchangeRate = 1
-        self.GlobalTaxCalculation = "TaxExcluded"
-        self.PrivateNote = ""
-        self.TxnStatus = ""
-        self.TxnSource = None
-
+        self.Id = None
+        self.TxnDate = None
+        self.TotalAmount = 0
         self.DepositToAccountRef = None
         self.DepartmentRef = None
         self.CurrencyRef = None
         self.AttachableRef = None
+        self.CashBack = None
         self.Line = []
 
     def __str__(self):
-        return str(self.TotalAmt)
+        return str(self.TotalAmount) if self.TotalAmount else str(self.Id) if self.Id else "Deposit"
