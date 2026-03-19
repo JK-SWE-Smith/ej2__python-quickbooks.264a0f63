@@ -64,9 +64,13 @@ class Bill(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity, Li
 
     def to_linked_txn(self):
         linked_txn = LinkedTxn()
+
         linked_txn.TxnId = self.Id
-        linked_txn.TxnType = "Bill"
-        linked_txn.TxnLineId = 1
+        linked_txn.TxnType = self.qbo_object_name
+        linked_txn.TxnDate = self.TxnDate
+        linked_txn.RefNumber = self.DocNumber
+        linked_txn.Balance = self.Balance
+        linked_txn.TotalAmt = self.TotalAmt
 
         return linked_txn
 
