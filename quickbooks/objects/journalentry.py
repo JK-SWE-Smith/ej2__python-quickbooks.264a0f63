@@ -12,8 +12,8 @@ class Entity(QuickbooksBaseObject):
 
     def __init__(self):
         super(Entity, self).__init__()
-        self.Type = ""
-        self.EntityRef = None
+        self.Type = None
+        self.EntityRef = ""
 
 
 class JournalEntryLineDetail(QuickbooksBaseObject):
