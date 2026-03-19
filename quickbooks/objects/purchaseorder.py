@@ -69,4 +69,4 @@ class PurchaseOrder(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionE
         self.LinkedTxn = []
 
     def __str__(self):
-        return str(self.TotalAmt)
+        return self.TotalAmt
