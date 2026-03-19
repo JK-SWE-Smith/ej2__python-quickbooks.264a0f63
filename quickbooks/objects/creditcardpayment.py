@@ -2,19 +2,16 @@ from .base import QuickbooksBaseObject
 
 
 class CreditChargeInfo(QuickbooksBaseObject):
-    class_dict = {
-    }
+    class_dict = {}
 
     def __init__(self):
         super(CreditChargeInfo, self).__init__()
+
+        self.Number = ""
         self.Type = ""
-        self.NameOnAcct = ""
-        self.CcExpiryMonth = 0
-        self.CcExpiryYear = 0
-        self.BillAddrStreet = ""
-        self.PostalCode = ""
-        self.Amount = 0
-        self.ProcessPayment = False
+        self.PostDate = ""
+        self.TxnMode = ""
+        self.TxnType = ""
 
 
 class CreditChargeResponse(QuickbooksBaseObject):
