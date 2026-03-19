@@ -200,11 +200,6 @@ class UpdateMixin(object):
         else:
             json_data = qb.create_object(self.qbo_object_name, self.to_json(), request_id=request_id, params=params)
 
-        if self.qbo_json_object_name != '':
-            obj = type(self).from_json(json_data[self.qbo_json_object_name])
-        else:
-            obj = type(self).from_json(json_data[self.qbo_object_name])
-
         self.Id = obj.Id
         return obj
 
