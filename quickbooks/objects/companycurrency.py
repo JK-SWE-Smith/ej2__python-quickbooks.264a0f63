@@ -8,33 +8,17 @@ class CompanyCurrency(QuickbooksManagedObject, QuickbooksTransactionEntity):
     are active based on the company's multicurrency business requirements and correspond to the list
     displayed by the Currency Center in the QuickBooks Online UI
     """
-
-    class_dict = {
-        "CustomField": CustomField,
-        "MetaData": MetaData,
-    }
-
-    qbo_object_name = "CompanyCurrency"
+    class_dict = {'CustomField': CustomField, 'MetaData': MetaData}
+    qbo_object_name = 'CompanyCurrency'
 
     def __init__(self):
+        """Initialize a CompanyCurrency object"""
         super(CompanyCurrency, self).__init__()
 
-        self.Id = None
-        self.Code = ""
-        self.Name = ""
-        self.Active = True
-
-        self.CustomField = None
-        self.MetaData = None
-
     def __str__(self):
-        return self.Name
+        """Return string representation of the currency"""
+        return self.Code or self.Name or str(self.Id) or self.qbo_object_name
 
     def to_ref(self):
-        ref = Ref()
-
-        ref.name = self.Name
-        ref.type = self.qbo_object_name
-        ref.value = self.Code
-
-        return ref
+        """Convert to a Ref object for use in other QuickBooks entities"""
+        return Ref(value=self.Id, name=self.Code or self.Name)
