@@ -101,18 +101,16 @@ class QuickBooks(object):
         return instance
 
     def _start_session(self):
-        if self.auth_client.access_token is None:
-            self.auth_client.refresh(refresh_token=self.refresh_token)
-
-        self.session = OAuth2Session(
-            self.auth_client.client_id,
-            token={
-                'access_token': self.auth_client.access_token,
-                'refresh_token': self.auth_client.refresh_token,
-            }
+        """TODO: Implement this function"""
+        session = OAuth2Session(self.auth_client.client_id, token=self.auth_client.refresh_token)
+        token = session.refresh_token(
+            self.auth_client.token_url,
+            refresh_token=self.refresh_token,
+            client_id=self.auth_client.client_id,
+            client_secret=self.auth_client.client_secret
         )
-
-        return self.auth_client.refresh_token
+        self.session = session
+        return self.refresh_token
 
     def _drop(self):
         QuickBooks.__instance = None
