@@ -6,10 +6,10 @@ from ..mixins import QuickbooksPdfDownloadable, DeleteMixin, SendMixin, VoidMixi
 
 
 class DeliveryInfo(QuickbooksBaseObject):
+
     def __init__(self):
-        super(DeliveryInfo, self).__init__()
-        self.DeliveryType = ""
-        self.DeliveryTime = ""
+        self.DeliveryType = None
+        self.DeliveryTime = None
 
 
 class Invoice(DeleteMixin, QuickbooksPdfDownloadable, QuickbooksManagedObject, QuickbooksTransactionEntity,
