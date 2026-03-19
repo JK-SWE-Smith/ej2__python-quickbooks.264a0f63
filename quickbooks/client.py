@@ -120,9 +120,9 @@ class QuickBooks(object):
     @property
     def api_url(self):
         if self.sandbox:
-            return self.sandbox_api_url_v3
-        else:
             return self.api_url_v3
+        else:
+            return self.sandbox_api_url_v3
 
     def validate_webhook_signature(self, request_body, signature, verifier_token=None):
         hmac_verifier_token_hash = hmac.new(
