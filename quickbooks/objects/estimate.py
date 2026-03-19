@@ -84,4 +84,4 @@ class Estimate(DeleteMixin,
         self.Line = []
 
     def __str__(self):
-        return str(self.TotalAmt)
+        return "{0}: {1}".format(self.__class__.__name__, self.DocNumber)
