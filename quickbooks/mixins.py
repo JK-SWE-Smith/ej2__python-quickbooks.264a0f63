@@ -31,7 +31,6 @@ class FromJsonMixin(object):
 
     @classmethod
     def from_json(cls, json_data):
-        obj = cls()
         for key in json_data:
             if key in obj.class_dict:
                 sub_obj = obj.class_dict[key]()
@@ -46,7 +45,7 @@ class FromJsonMixin(object):
                     if 'DetailType' in data and data['DetailType'] in obj.detail_dict:
                         sub_obj = obj.detail_dict[data['DetailType']]()
                     else:
-                        sub_obj = obj.list_dict[key]()
+                        pass
 
                     sub_obj = sub_obj.from_json(data)
                     sub_list.append(sub_obj)
