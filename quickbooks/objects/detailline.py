@@ -89,13 +89,10 @@ class SubtotalLine(DetailLine):
 
 
 class DescriptionLineDetail(QuickbooksBaseObject):
-    class_dict = {
-        "TaxCodeRef": Ref
-    }
+    class_dict = {'TaxCodeRef': Ref}
 
     def __init__(self):
         super(DescriptionLineDetail, self).__init__()
-        self.ServiceDate = ""
         self.TaxCodeRef = None
 
 
