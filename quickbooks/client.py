@@ -163,7 +163,7 @@ class QuickBooks(object):
             params = {}
 
         params['minorversion'] = self.minorversion
-        
+    
         if request_id:
             params['requestid'] = request_id
 
@@ -180,7 +180,7 @@ class QuickBooks(object):
             url = url.replace('attachable', 'upload')
             boundary = '-------------PythonMultipartPost'
             headers.update({
-                'Content-Type': 'multipart/form-data; boundary=%s' % boundary,
+                'Content-Type': boundary % 'multipart/form-data; boundary=%s',
                 'Accept-Encoding': 'gzip;q=1.0,deflate;q=0.6,identity;q=0.3',
                 'User-Agent': 'python-quickbooks V3 library',
                 'Accept': 'application/json',
