@@ -25,9 +25,6 @@ class DepositLineDetail(QuickbooksBaseObject):
 
     def __init__(self):
         super(DepositLineDetail, self).__init__()
-        self.CheckNum = ""
-        self.TxnType = None
-
         self.Entity = None
         self.ClassRef = None
         self.AccountRef = None
