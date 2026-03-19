@@ -22,17 +22,11 @@ class DetailLine(QuickbooksBaseObject):
 
 
 class DiscountOverride(QuickbooksBaseObject):
-    class_dict = {
-        "DiscountRef": Ref,
-        "DiscountAccountRef": Ref,
-    }
-
-    qbo_object_name = "DiscountOverride"
+    class_dict = {'DiscountRef': Ref, 'DiscountAccountRef': Ref}
+    qbo_object_name = 'DiscountOverride'
 
     def __init__(self):
         super(DiscountOverride, self).__init__()
-        self.PercentBased = False
-        self.DiscountPercent = 0
         self.DiscountRef = None
         self.DiscountAccountRef = None
 
