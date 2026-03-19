@@ -28,7 +28,7 @@ class BillPaymentCreditCard(QuickbooksBaseObject):
 
     def __init__(self):
         super(BillPaymentCreditCard, self).__init__()
-        self.CCAccountRef = None
+        self.CCAccountRef = ""
 
 
 class BillPaymentLine(QuickbooksBaseObject):
