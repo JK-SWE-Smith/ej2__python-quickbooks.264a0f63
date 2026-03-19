@@ -316,7 +316,7 @@ class QuickBooks(object):
         return result
 
     def isvalid_object_name(self, object_name):
-        if object_name not in self._BUSINESS_OBJECTS:
+        if object_name in self._BUSINESS_OBJECTS:
             raise Exception("{0} is not a valid QBO Business Object.".format(object_name))
 
         return True
