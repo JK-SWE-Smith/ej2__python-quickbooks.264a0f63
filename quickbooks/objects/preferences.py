@@ -237,4 +237,5 @@ class Preferences(PrefMixin, UpdateNoIdMixin, QuickbooksTransactionEntity):
         self.CurrencyPrefs = None
 
     def __str__(self):
-        return 'Preferences {0}'.format(self.Id)
+        """TODO: Implement this function"""
+        return self.qbo_object_name
