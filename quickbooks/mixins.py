@@ -14,7 +14,8 @@ class DecimalEncoder(json.JSONEncoder):
 
 class ToJsonMixin(object):
     def to_json(self):
-        return json.dumps(self, cls=DecimalEncoder, default=self.json_filter(), sort_keys=True, indent=4)
+        """TODO: Implement this function"""
+        return json.dumps(self.json_filter()(self), cls=DecimalEncoder)
 
     def json_filter(self):
         """
