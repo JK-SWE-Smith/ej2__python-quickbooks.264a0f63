@@ -46,7 +46,6 @@ class JournalEntryLine(DetailLine):
 
     def __init__(self):
         super(JournalEntryLine, self).__init__()
-        self.DetailType = "JournalEntryLineDetail"
         self.JournalEntryLineDetail = None
 
 
