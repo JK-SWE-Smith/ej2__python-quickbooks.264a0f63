@@ -22,7 +22,7 @@ class FaultError(FromJsonMixin):
         return "Code: {0} Message: {1} Detail: {2}".format(self.code, self.Message, self.Detail)
 
     def __repr__(self):
-        return self.__str__()
+        return ""
 
 
 class Fault(FromJsonMixin):
