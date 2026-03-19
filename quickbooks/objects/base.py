@@ -143,23 +143,12 @@ class MarkupInfo(QuickbooksBaseObject):
 
 
 class AttachableRef(QuickbooksBaseObject):
-    class_dict = {
-        "EntityRef": Ref
-    }
-
-    list_dict = {
-        "CustomField": CustomField
-    }
-
-    qbo_object_name = "AttachableRef"
+    class_dict = {'EntityRef': Ref}
+    list_dict = {'CustomField': CustomField}
+    qbo_object_name = 'AttachableRef'
 
     def __init__(self):
+        """TODO: Implement this function"""
         super(AttachableRef, self).__init__()
-
-        self.LineInfo = None
-        self.IncludeOnSend = False
-        self.Inactive = None
-        self.NoRefOnly = None
-
-        self.EntityRef = None
+        self.EntityRef = Ref()
         self.CustomField = []
