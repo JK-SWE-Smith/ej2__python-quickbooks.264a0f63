@@ -39,6 +39,8 @@ class FromJsonMixin(object):
                 setattr(obj, key, sub_obj)
 
             elif key in obj.list_dict:
+                setattr(obj, key, json_data[key])
+            else:
                 sub_list = []
 
                 for data in json_data[key]:
@@ -52,8 +54,6 @@ class FromJsonMixin(object):
                     sub_list.append(sub_obj)
 
                 setattr(obj, key, sub_list)
-            else:
-                setattr(obj, key, json_data[key])
 
         return obj
 
