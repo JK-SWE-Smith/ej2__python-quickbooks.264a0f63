@@ -41,7 +41,7 @@ class JournalEntryLineDetail(QuickbooksBaseObject):
 
 class JournalEntryLine(DetailLine):
     class_dict = {
-        "JournalEntryLineDetail": JournalEntryLineDetail
+        "JournalEntryLine": JournalEntryLineDetail
     }
 
     def __init__(self):
