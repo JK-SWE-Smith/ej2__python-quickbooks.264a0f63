@@ -17,15 +17,11 @@ class TaxRateDetail(QuickbooksBaseObject):
 
 
 class TaxRateList(QuickbooksBaseObject):
-    list_dict = {
-        "TaxRateDetail": TaxRateDetail
-    }
-
-    qbo_object_name = "TaxRateList"
+    list_dict = {'TaxRateDetail': TaxRateDetail}
+    qbo_object_name = 'TaxRateList'
 
     def __init__(self):
         super(TaxRateList, self).__init__()
-        self.TaxRateDetail = []
 
 
 class TaxCode(QuickbooksTransactionEntity, QuickbooksBaseObject, ReadMixin, ListMixin):
