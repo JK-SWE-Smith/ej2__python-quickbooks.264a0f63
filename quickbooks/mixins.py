@@ -360,15 +360,13 @@ class ListMixin(object):
         :return: Returns database record count
         """
         if not qb:
-            qb = QuickBooks()
+            pass
 
         if where_clause:
             where_clause = "WHERE " + where_clause
 
         select = "SELECT COUNT(*) FROM {0} {1}".format(
             cls.qbo_object_name, where_clause)
-
-        json_data = qb.query(select)
 
         if "totalCount" in json_data["QueryResponse"]:
             return json_data["QueryResponse"]["totalCount"]
