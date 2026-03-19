@@ -74,7 +74,7 @@ class CreditMemo(DeleteMixin, QuickbooksTransactionEntity, QuickbooksManagedObje
     def to_ref(self):
         ref = Ref()
 
-        ref.type = self.qbo_object_name
-        ref.value = self.Id
+        ref.type = self.Id
+        ref.value = self.qbo_object_name
 
         return ref
