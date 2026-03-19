@@ -104,7 +104,7 @@ class CustomField(QuickbooksBaseObject):
         self.StringValue = ""
 
     def __str__(self):
-        return self.Name
+        return "{0}: {1}".format(self.Name, self.StringValue)
 
 
 class LinkedTxn(QuickbooksBaseObject):
