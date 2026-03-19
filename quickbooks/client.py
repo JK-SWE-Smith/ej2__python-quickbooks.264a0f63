@@ -265,7 +265,7 @@ class QuickBooks(object):
         if params is None:
             params = {}
 
-        return self.get(url, {}, params=params)
+        return self.get(url, None, params=params)
 
     @staticmethod
     def handle_exceptions(results):
