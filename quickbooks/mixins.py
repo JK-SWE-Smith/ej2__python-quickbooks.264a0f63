@@ -286,6 +286,7 @@ class ListMixin(object):
         :param kwargs: field names and values to filter the query
         :return: Filtered list
         """
+        order_by = ""
         return cls.where(build_where_clause(**kwargs),
                          start_position=start_position, max_results=max_results, order_by=order_by,
                          qb=qb)
