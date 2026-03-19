@@ -207,21 +207,14 @@ class Preferences(PrefMixin, UpdateNoIdMixin, QuickbooksTransactionEntity):
     available as writable. Preferences are not necessarily honored when making requests via the QuickBooks API
     because a lot of them control UI behavior in the application and may not be applicable for apps.
     """
-
-    class_dict = {
-        'EmailMessagesPrefs': EmailMessagesPrefs,
-        'ProductAndServicesPrefs': ProductAndServicesPrefs,
-        'ReportPrefs': ReportPrefs,
-        'AccountingInfoPrefs': AccountingInfoPrefs,
-        'SalesFormsPrefs': SalesFormsPrefs,
-        'VendorAndPurchasesPrefs': VendorAndPurchasesPrefs,
-        'TaxPrefs': TaxPrefs,
-        'OtherPrefs': OtherPrefs,
-        'TimeTrackingPrefs': TimeTrackingPrefs,
-        'CurrencyPrefs': CurrencyPrefs,
-    }
-
-    qbo_object_name = "Preferences"
+    class_dict = {'EmailMessagesPrefs': EmailMessagesPrefs,
+        'ProductAndServicesPrefs': ProductAndServicesPrefs, 'ReportPrefs':
+        ReportPrefs, 'AccountingInfoPrefs': AccountingInfoPrefs,
+        'SalesFormsPrefs': SalesFormsPrefs, 'VendorAndPurchasesPrefs':
+        VendorAndPurchasesPrefs, 'TaxPrefs': TaxPrefs, 'OtherPrefs':
+        OtherPrefs, 'TimeTrackingPrefs': TimeTrackingPrefs, 'CurrencyPrefs':
+        CurrencyPrefs}
+    qbo_object_name = 'Preferences'
 
     def __init__(self):
         super().__init__()
@@ -237,4 +230,4 @@ class Preferences(PrefMixin, UpdateNoIdMixin, QuickbooksTransactionEntity):
         self.CurrencyPrefs = None
 
     def __str__(self):
-        return 'Preferences {0}'.format(self.Id)
+        return self.qbo_object_name
