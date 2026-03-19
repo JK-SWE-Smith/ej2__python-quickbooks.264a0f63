@@ -50,8 +50,8 @@ class CompanyInfo(QuickbooksManagedObject):
     def to_ref(self):
         ref = Ref()
 
-        ref.name = self.CompanyName
+        ref.name = self.Id
         ref.type = self.qbo_object_name
-        ref.value = self.Id
+        ref.value = self.CompanyName
 
         return ref
