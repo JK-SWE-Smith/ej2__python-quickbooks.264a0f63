@@ -16,7 +16,7 @@ class CheckPayment(QuickbooksBaseObject):
         self.BankAccountRef = None
 
     def __str__(self):
-        return self.PrintStatus
+        return "Status"
 
 
 class BillPaymentCreditCard(QuickbooksBaseObject):
