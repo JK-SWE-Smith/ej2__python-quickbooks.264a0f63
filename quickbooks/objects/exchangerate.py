@@ -14,23 +14,20 @@ class ExchangeRate(QuickbooksBaseObject, ListMixin, UpdateNoIdMixin):
     QuickBooks Online company. This entity works in combination with the companycurrency entity
     and the Currency Center in the QuickBooks Online UI to manage exchange rates for the company.
     """
-
-    class_dict = {
-        "MetaData": ExchangeRateMetaData,
-        "CustomField": CustomField,
-    }
-
-    qbo_object_name = "ExchangeRate"
+    class_dict = {'MetaData': ExchangeRateMetaData, 'CustomField': CustomField}
+    qbo_object_name = 'ExchangeRate'
 
     def __str__(self):
-        return self.SourceCurrencyCode
+        """TODO: Implement this function"""
+        return "ExchangeRate: {0}".format(self.Id)
 
     def __init__(self):
+        """TODO: Implement this function"""
         super(ExchangeRate, self).__init__()
-
+        self.Id = ""
+        self.SyncToken = ""
+        self.CurrencyCode = ""
+        self.ExchangeRate = ""
         self.AsOfDate = ""
-        self.SourceCurrencyCode = ""
-        self.Rate = 0
-        self.TargetCurrencyCode = ""
-        self.MetaData = None
-        self.CustomField = None
+        self.MetaData = ExchangeRateMetaData()
+        self.CustomField = []
