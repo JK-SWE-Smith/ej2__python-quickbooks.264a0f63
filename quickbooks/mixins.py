@@ -123,68 +123,32 @@ class SendMixin(object):
 
 
 class VoidMixin(object):
+    qbo_object_name = ""
 
     def get_void_params(self):
-        qb_object_params_map = {
-            "Payment": {
-                "operation": "update",
-                "include": "void"
-            },
-            "SalesReceipt": {
-                "operation": "update",
-                "include": "void"
-            },
-            "BillPayment": {
-                "operation": "update",
-                "include": "void"
-            },
-            "Invoice": {
-                "operation": "void",
-            },
-        }
-        # setting the default operation to void (the original behavior)
-        return qb_object_params_map.get(self.qbo_object_name, {"operation": "void"})
+        """Return parameters for void operation"""
+        return {}
 
     def get_void_data(self):
-        qb_object_params_map = {
-            "Payment": {
-                "Id": self.Id,
-                "SyncToken": self.SyncToken,
-                "sparse": True
-            },
-            "SalesReceipt": {
-                "Id": self.Id,
-                "SyncToken": self.SyncToken,
-                "sparse": True
-            },
-            "BillPayment": {
-                "Id": self.Id,
-                "SyncToken": self.SyncToken,
-                "sparse": True
-            },
-            "Invoice": {
-                "Id": self.Id,
-                "SyncToken": self.SyncToken,
-            },
+        """Return data for void operation"""
+        return {
+            'Id': self.Id,
+            'SyncToken': self.SyncToken,
+            'Type': 'Void'
         }
-        # setting the default operation to void (the original behavior)
-        return qb_object_params_map.get(self.qbo_object_name, {"operation": "void"})
 
     def void(self, qb=None):
+        """Void the current object in QuickBooks"""
         if not qb:
             qb = QuickBooks()
 
         if not self.Id:
             raise QuickbooksException('Cannot void unsaved object')
 
-        endpoint = self.qbo_object_name.lower()
-        url = "{0}/company/{1}/{2}".format(qb.api_url, qb.company_id, endpoint)
-
         data = self.get_void_data()
         params = self.get_void_params()
-        results = qb.post(url, json.dumps(data, cls=DecimalEncoder), params=params)
 
-        return results
+        return qb.delete_object(self.qbo_object_name, json.dumps(data, cls=DecimalEncoder), params=params)
 
 
 class UpdateMixin(object):
