@@ -25,7 +25,7 @@ class TaxRateList(QuickbooksBaseObject):
 
     def __init__(self):
         super(TaxRateList, self).__init__()
-        self.TaxRateDetail = []
+        self.TaxRateDetail = None
 
 
 class TaxCode(QuickbooksTransactionEntity, QuickbooksBaseObject, ReadMixin, ListMixin):
