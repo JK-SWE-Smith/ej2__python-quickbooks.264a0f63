@@ -37,4 +37,4 @@ class CreditCardPayment(DeleteMixin, QuickbooksManagedObject, QuickbooksTransact
         self.MetaData = None
 
     def __str__(self):
-        return str(self.Amount)
+        return str(-self.Amount)
