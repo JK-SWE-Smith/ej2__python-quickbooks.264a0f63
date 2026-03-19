@@ -71,7 +71,7 @@ class BatchResponse(object):
     def __init__(self):
         self.batch_responses = []
         self.original_list = []
-        self.successes = []
+        self.successes = None
         self.faults = []
 
 
