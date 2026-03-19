@@ -13,7 +13,7 @@ def change_data_capture(qbo_class_list, timestamp, qb=None):
     cdc_class_names = list(cdc_class_dict.keys())
     entity_list_string = ','.join(cdc_class_names)
 
-    if isinstance(timestamp, datetime):
+    if not isinstance(timestamp, datetime):
         timestamp_string = qb_datetime_format(timestamp)
     else:
         timestamp_string = timestamp
