@@ -5,83 +5,66 @@ from .detailline import DetailLine, SalesItemLine, GroupLine, DescriptionOnlyLin
 from ..mixins import QuickbooksPdfDownloadable, DeleteMixin, SendMixin
 
 
-class Estimate(DeleteMixin,
-               QuickbooksPdfDownloadable,
-               QuickbooksManagedObject,
-               QuickbooksTransactionEntity,
-               LinkedTxnMixin,
-               SendMixin):
+class Estimate(DeleteMixin, QuickbooksPdfDownloadable,
+    QuickbooksManagedObject, QuickbooksTransactionEntity, LinkedTxnMixin,
+    SendMixin):
     """
     QBO definition: The Estimate represents a proposal for a financial transaction from a business to a customer
     for goods or services proposed to be sold, including proposed pricing.
     """
-
-    class_dict = {
-        "BillAddr": Address,
-        "ShipAddr": Address,
-        "ShipFromAddr": Address,
-        "CustomerRef": Ref,
-        "ProjectRef": Ref,
-        "TxnTaxDetail": TxnTaxDetail,
-        "CustomerMemo": CustomerMemo,
-        "BillEmail": EmailAddress,
-        "DepartmentRef": Ref,
-        "CurrencyRef": Ref,
-        "ClassRef": Ref,
-        "SalesTermRef": Ref,
-        "ShipMethodRef": Ref,
-    }
-
-    list_dict = {
-        "CustomField": CustomField,
-        "LinkedTxn": LinkedTxn,
-        "Line": DetailLine,
-    }
-
-    detail_dict = {
-        "SalesItemLineDetail": SalesItemLine,
-        "GroupLineDetail": GroupLine,
-        "DescriptionOnly": DescriptionOnlyLine,
-        "DiscountLineDetail": DiscountLine,
-        "SubTotalLineDetail": SubtotalLine,
-    }
-
-    qbo_object_name = "Estimate"
+    class_dict = {'BillAddr': Address, 'ShipAddr': Address, 'ShipFromAddr':
+        Address, 'CustomerRef': Ref, 'ProjectRef': Ref, 'TxnTaxDetail':
+        TxnTaxDetail, 'CustomerMemo': CustomerMemo, 'BillEmail':
+        EmailAddress, 'DepartmentRef': Ref, 'CurrencyRef': Ref, 'ClassRef':
+        Ref, 'SalesTermRef': Ref, 'ShipMethodRef': Ref}
+    list_dict = {'CustomField': CustomField, 'LinkedTxn': LinkedTxn, 'Line':
+        DetailLine}
+    detail_dict = {'SalesItemLineDetail': SalesItemLine, 'GroupLineDetail':
+        GroupLine, 'DescriptionOnly': DescriptionOnlyLine,
+        'DiscountLineDetail': DiscountLine, 'SubTotalLineDetail': SubtotalLine}
+    qbo_object_name = 'Estimate'
 
     def __init__(self):
         super(Estimate, self).__init__()
-        self.DocNumber = None
-        self.TxnDate = None
-        self.TxnStatus = None
-        self.PrivateNote = None
-        self.TotalAmt = 0
-        self.ExchangeRate = 1
-        self.ApplyTaxAfterDiscount = False
-        self.PrintStatus = "NotSet"
-        self.EmailStatus = "NotSet"
-        self.DueDate = None
-        self.ShipDate = None
-        self.ExpirationDate = None
-        self.AcceptedBy = None
-        self.AcceptedDate = None
-        self.GlobalTaxCalculation = "TaxExcluded"
+        
+        # Initialize class_dict attributes
         self.BillAddr = None
-        self.DepartmentRef = None
         self.ShipAddr = None
         self.ShipFromAddr = None
-        self.BillEmail = None
         self.CustomerRef = None
         self.ProjectRef = None
         self.TxnTaxDetail = None
         self.CustomerMemo = None
+        self.BillEmail = None
+        self.DepartmentRef = None
+        self.CurrencyRef = None
         self.ClassRef = None
         self.SalesTermRef = None
         self.ShipMethodRef = None
-        self.TrackingNum = ""
-
+        
+        # Initialize list attributes
         self.CustomField = []
         self.LinkedTxn = []
         self.Line = []
+        
+        # Other common attributes
+        self.Id = None
+        self.SyncToken = None
+        self.DocNumber = None
+        self.TxnDate = None
+        self.TotalAmt = None
+        self.ExpirationDate = None
+        self.Message = None
+        self.Note = None
+        self.Status = None
 
     def __str__(self):
-        return str(self.TotalAmt)
+        if self.Id:
+            return "<Estimate Id={} DocNumber={} CustomerRef={} TotalAmt={}>".format(
+                self.Id, 
+                self.DocNumber, 
+                self.CustomerRef, 
+                self.TotalAmt
+            )
+        else:
+            return "<Estimate>"
