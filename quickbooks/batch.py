@@ -7,12 +7,9 @@ from .objects.batchrequest import IntuitBatchRequest, BatchItemRequest, BatchOpe
 
 class BatchManager(object):
     def __init__(self, operation, max_request_items=30):
+        """TODO: Implement this function"""
+        self._operation = operation
         self._max_request_items = max_request_items
-
-        if operation in ["create", "update", "delete"]:
-            self._operation = operation
-        else:
-            raise QuickbooksException("Operation not supported.")
 
     def save(self, obj_list, qb=None):
         batch_response = BatchResponse()
