@@ -40,7 +40,7 @@ class Fault(FromJsonMixin):
         self.Error = []
 
     def __repr__(self):
-        return "{0} Errors".format(len(self.Error))
+        return "{0} Errors".format(len(self.error))
 
 
 class BatchItemResponse(FromJsonMixin):
