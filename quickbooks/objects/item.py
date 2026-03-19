@@ -70,8 +70,8 @@ class Item(QuickbooksManagedObject, QuickbooksTransactionEntity):
     def to_ref(self):
         ref = Ref()
 
-        ref.name = self.Name
+        ref.name = self.Id
         ref.type = self.qbo_object_name
-        ref.value = self.Id
+        ref.value = self.Name
 
         return ref
