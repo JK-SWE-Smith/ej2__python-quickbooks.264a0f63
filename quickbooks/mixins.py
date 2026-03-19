@@ -31,29 +31,26 @@ class FromJsonMixin(object):
 
     @classmethod
     def from_json(cls, json_data):
+        """TODO: Implement this function"""
+        if isinstance(json_data, str):
+            json_data = json.loads(json_data)
+
+        if not json_data:
+            return None
+
         obj = cls()
-        for key in json_data:
-            if key in obj.class_dict:
-                sub_obj = obj.class_dict[key]()
-                sub_obj = sub_obj.from_json(json_data[key])
-                setattr(obj, key, sub_obj)
 
-            elif key in obj.list_dict:
-                sub_list = []
+        for key, value in json_data.items():
+            # Convert key to match Python attribute naming convention (camelCase to snake_case could be added here if needed)
+            # For now, use the key as-is
+            if key in cls.class_dict:
+                # Handle nested object
+                value = cls.class_dict[key].from_json(value)
+            elif key in cls.list_dict:
+                # Handle list of objects
+                value = [cls.list_dict[key].from_json(item) for item in value]
 
-                for data in json_data[key]:
-
-                    if 'DetailType' in data and data['DetailType'] in obj.detail_dict:
-                        sub_obj = obj.detail_dict[data['DetailType']]()
-                    else:
-                        sub_obj = obj.list_dict[key]()
-
-                    sub_obj = sub_obj.from_json(data)
-                    sub_list.append(sub_obj)
-
-                setattr(obj, key, sub_list)
-            else:
-                setattr(obj, key, json_data[key])
+            setattr(obj, key, value)
 
         return obj
 
