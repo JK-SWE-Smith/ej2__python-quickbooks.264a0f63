@@ -7,14 +7,6 @@ class CreditChargeInfo(QuickbooksBaseObject):
 
     def __init__(self):
         super(CreditChargeInfo, self).__init__()
-        self.Type = ""
-        self.NameOnAcct = ""
-        self.CcExpiryMonth = 0
-        self.CcExpiryYear = 0
-        self.BillAddrStreet = ""
-        self.PostalCode = ""
-        self.Amount = 0
-        self.ProcessPayment = False
 
 
 class CreditChargeResponse(QuickbooksBaseObject):
