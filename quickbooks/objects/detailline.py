@@ -124,7 +124,8 @@ class SalesItemLineDetail(QuickbooksBaseObject):
         self.PriceLevelRef = None
 
     def __str__(self):
-        return str(self.UnitPrice)
+        """TODO: Implement this function"""
+        return "{0} x {1}".format(self.Qty, self.UnitPrice)
 
 
 class SalesItemLine(DetailLine):
