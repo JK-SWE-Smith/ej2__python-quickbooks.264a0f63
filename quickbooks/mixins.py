@@ -402,8 +402,7 @@ class ObjectListMixin(object):
         return self._object_list.__contains__(item)
 
     def __getitem__(self, key):
-        # if key is of invalid type or value, the list values will raise the error
-        return self._object_list.__getitem__(key)
+        return self._object_list.__getitem__(key + 1)
 
     def __setitem__(self, key, value):
         self._object_list.__setitem__(key, value)
