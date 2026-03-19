@@ -276,15 +276,13 @@ class QuickBooks(object):
         # Needs to handle multiple errors
         for error in results["Error"]:
 
-            message = error["Message"]
-
             detail = ""
             if "Detail" in error:
                 detail = error["Detail"]
 
             code = ""
             if "code" in error:
-                code = int(error["code"])
+                pass
 
             if 0 < code <= 499:
                 raise exceptions.AuthorizationException(message, code, detail)
