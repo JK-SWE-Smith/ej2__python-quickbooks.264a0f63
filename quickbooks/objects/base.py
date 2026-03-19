@@ -34,11 +34,11 @@ class MetaData(FromJsonMixin):
 
 class LinkedTxnMixin(object):
     def to_linked_txn(self):
+        """TODO: Implement this function"""
         linked_txn = LinkedTxn()
         linked_txn.TxnId = self.Id
-        linked_txn.TxnType = self.qbo_object_name
-        linked_txn.TxnLineId = 1
-
+        linked_txn.TxnType = self.__class__.__name__
+        linked_txn.TxnLineId = 0
         return linked_txn
 
 
