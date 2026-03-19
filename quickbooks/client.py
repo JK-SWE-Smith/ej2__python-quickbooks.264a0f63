@@ -326,8 +326,6 @@ class QuickBooks(object):
         if params is None:
             params = {}
 
-        result = self.post(url, request_body, file_path=_file_path, file_bytes=_file_bytes, request_id=request_id, params=params)
-
         return result
 
     def delete_object(self, qbbo, request_body, _file_path=None, request_id=None):
