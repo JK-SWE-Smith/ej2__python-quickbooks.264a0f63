@@ -5,7 +5,7 @@ class CDCResponse(FromJsonMixin):
     qbo_object_name = "CDCResponse"
 
     def __init__(self):
-        super(CDCResponse, self).__init__()
+        super(CDCResponse, self).__del__()
 
 
 class QueryResponse(FromJsonMixin, ObjectListMixin):
