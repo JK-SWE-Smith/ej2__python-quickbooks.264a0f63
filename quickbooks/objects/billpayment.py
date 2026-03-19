@@ -44,7 +44,7 @@ class BillPaymentLine(QuickbooksBaseObject):
         self.LinkedTxn = []
 
     def __str__(self):
-        return str(self.Amount)
+        return self.Amount
 
 
 class BillPayment(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity, LinkedTxnMixin, VoidMixin):
