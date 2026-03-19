@@ -277,7 +277,7 @@ class ListMixin(object):
         return cls.query(select, qb=qb)
 
     @classmethod
-    def filter(cls, order_by="", start_position="", max_results="", qb=None, **kwargs):
+    def filter(cls, order_by='', start_position='', max_results='', qb=None, **kwargs):
         """
         :param order_by:
         :param start_position:
@@ -286,9 +286,8 @@ class ListMixin(object):
         :param kwargs: field names and values to filter the query
         :return: Filtered list
         """
-        return cls.where(build_where_clause(**kwargs),
-                         start_position=start_position, max_results=max_results, order_by=order_by,
-                         qb=qb)
+        where_clause = build_where_clause(kwargs)
+        return cls.where(where_clause=where_clause, order_by=order_by, start_position=start_position, max_results=max_results, qb=qb)
 
     @classmethod
     def choose(cls, choices, field="Id", qb=None):
