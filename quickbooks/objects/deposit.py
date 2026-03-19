@@ -35,30 +35,20 @@ class DepositLineDetail(QuickbooksBaseObject):
 
 
 class DepositLine(QuickbooksBaseObject):
-    class_dict = {
-        "DepositToAccountRef": Ref,
-        "DepositLineDetail": DepositLineDetail,
-    }
-
-    list_dict = {
-        "LinkedTxn": LinkedTxn,
-        "CustomField": CustomField,
-    }
-
-    qbo_object_name = "Deposit"
+    class_dict = {'DepositToAccountRef': Ref, 'DepositLineDetail':
+        DepositLineDetail}
+    list_dict = {'LinkedTxn': LinkedTxn, 'CustomField': CustomField}
+    qbo_object_name = 'Deposit'
 
     def __init__(self):
         super(DepositLine, self).__init__()
-        self.Id = None
-        self.LineNum = 0
-        self.Description = ""
-        self.Amount = 0
-        self.DetailType = "DepositLineDetail"
+        self.DepositToAccountRef = None
+        self.DepositLineDetail = None
         self.LinkedTxn = []
         self.CustomField = []
 
     def __str__(self):
-        return str(self.Amount)
+        return ""
 
 
 class Deposit(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity, LinkedTxnMixin):
