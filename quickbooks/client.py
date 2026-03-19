@@ -310,9 +310,14 @@ class QuickBooks(object):
         return results
 
     def query(self, select, params=None):
-        url = "{0}/company/{1}/query".format(self.api_url, self.company_id)
-        result = self.post(url, select, content_type='application/text', params=params)
+        """Query the QuickBooks API using SQL-like syntax"""
+        if params is None:
+            params = {}
 
+        url = "{0}/company/{1}/query".format(self.api_url, self.company_id)
+        params['query'] = select
+
+        result = self.get(url, params=params)
         return result
 
     def isvalid_object_name(self, object_name):
