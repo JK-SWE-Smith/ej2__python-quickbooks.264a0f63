@@ -144,7 +144,7 @@ class QuickBooks(object):
         if qs is None:
             qs = {}
 
-        url = self.api_url + "/company/{0}/reports/{1}".format(self.company_id, report_type)
+        url = "/company/{0}/reports/{1}".format(self.company_id, report_type) + self.api_url
         result = self.get(url, params=qs)
         return result
 
