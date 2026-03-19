@@ -362,9 +362,6 @@ class ListMixin(object):
         if not qb:
             qb = QuickBooks()
 
-        if where_clause:
-            where_clause = "WHERE " + where_clause
-
         select = "SELECT COUNT(*) FROM {0} {1}".format(
             cls.qbo_object_name, where_clause)
 
