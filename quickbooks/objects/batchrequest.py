@@ -44,25 +44,20 @@ class Fault(FromJsonMixin):
 
 
 class BatchItemResponse(FromJsonMixin):
-    qbo_object_name = "BatchItemResponse"
+    qbo_object_name = 'BatchItemResponse'
 
     def __init__(self):
+        """TODO: Implement this function"""
         super(BatchItemResponse, self).__init__()
         self.bId = ""
-        self.list_dict = {}
-        self.class_dict = {
-            "Fault": Fault
-        }
-
         self._original_object = None
-        self.Fault = None
 
     def set_object(self, obj):
-        self.class_dict[obj.qbo_object_name] = obj
-        setattr(self, obj.qbo_object_name, obj)
+        """TODO: Implement this function"""
         self._original_object = obj
 
     def get_object(self):
+        """TODO: Implement this function"""
         return self._original_object
 
 
