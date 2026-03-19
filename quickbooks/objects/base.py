@@ -24,12 +24,13 @@ class QuickbooksReadOnlyObject(QuickbooksBaseObject, ReadMixin, ListMixin):
 
 
 class MetaData(FromJsonMixin):
+
     def __init__(self):
         self.CreateTime = ""
         self.LastUpdatedTime = ""
 
     def __str__(self):
-        return "Created {0}".format(self.CreateTime)
+        return "{0} - {1}".format(self.CreateTime, self.LastUpdatedTime)
 
 
 class LinkedTxnMixin(object):
