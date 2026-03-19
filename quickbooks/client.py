@@ -352,15 +352,6 @@ class QuickBooks(object):
         if self.session is None:
             raise exceptions.QuickbooksException('No session')
 
-        url = "{0}/company/{1}/{2}/{3}/pdf".format(
-            self.api_url, self.company_id, qbbo.lower(), item_id)
-
-        headers = {
-            'Content-Type': 'application/pdf',
-            'Accept': 'application/pdf, application/json',
-            'User-Agent': 'python-quickbooks V3 library'
-        }
-
         response = self.process_request("GET", url, headers=headers)
 
         if response.status_code != httplib.OK:
@@ -371,7 +362,7 @@ class QuickBooks(object):
                     "Application authentication failed", error_code=response.status_code, detail=response.text)
 
             try:
-                result = response.json()
+                pass
             except:
                 raise exceptions.QuickbooksException("Error reading json response: {0}".format(response.text), 10000)
 
