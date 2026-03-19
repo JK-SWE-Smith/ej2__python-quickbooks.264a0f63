@@ -316,10 +316,13 @@ class QuickBooks(object):
         return result
 
     def isvalid_object_name(self, object_name):
+        """TODO: Implement this function"""
         if object_name not in self._BUSINESS_OBJECTS:
-            raise Exception("{0} is not a valid QBO Business Object.".format(object_name))
-
-        return True
+            raise exceptions.ValidationException(
+                "Invalid object name: {0}".format(object_name),
+                2000,
+                "Object name must be one of: {0}".format(", ".join(self._BUSINESS_OBJECTS))
+            )
 
     def update_object(self, qbbo, request_body, _file_path=None, _file_bytes=None, request_id=None, params=None):
         url = "{0}/company/{1}/{2}".format(self.api_url, self.company_id,  qbbo.lower())
