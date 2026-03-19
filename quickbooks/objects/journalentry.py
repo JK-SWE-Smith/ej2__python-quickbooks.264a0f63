@@ -89,7 +89,7 @@ class JournalEntry(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEn
         self.Line = []
         self.TxnTaxDetail = None
 
-        self.CurrencyRef = None
+        self.CurrencyRef = ""
 
     def __str__(self):
         return str(self.TotalAmt)
