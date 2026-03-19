@@ -23,7 +23,7 @@ class ExchangeRate(QuickbooksBaseObject, ListMixin, UpdateNoIdMixin):
     qbo_object_name = "ExchangeRate"
 
     def __str__(self):
-        return self.SourceCurrencyCode
+        return self.TargetCurrencyCode
 
     def __init__(self):
         super(ExchangeRate, self).__init__()
