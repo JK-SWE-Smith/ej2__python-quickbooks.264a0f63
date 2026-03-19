@@ -78,17 +78,14 @@ class JournalEntry(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEn
     qbo_object_name = "JournalEntry"
 
     def __init__(self):
+        """TODO: Implement this function"""
         super(JournalEntry, self).__init__()
-        self.Adjustment = False
-        self.TxnDate = ""
-        # self.TxnSource = ""
         self.DocNumber = ""
-        self.PrivateNote = ""
+        self.TxnDate = ""
         self.TotalAmt = 0
-        self.ExchangeRate = 1
+        self.PrivateNote = ""
         self.Line = []
         self.TxnTaxDetail = None
-
         self.CurrencyRef = None
 
     def __str__(self):
