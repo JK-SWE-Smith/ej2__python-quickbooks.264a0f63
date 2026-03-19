@@ -87,13 +87,15 @@ class WebAddress(QuickbooksBaseObject):
 
 
 class Ref(QuickbooksBaseObject):
+
     def __init__(self):
+        super(Ref, self).__init__()
         self.value = ""
         self.name = ""
         self.type = ""
 
     def __str__(self):
-        return self.name
+        return self.value if self.value else self.name
 
 
 class CustomField(QuickbooksBaseObject):
