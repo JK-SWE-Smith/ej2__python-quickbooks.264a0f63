@@ -84,7 +84,7 @@ class SubtotalLine(DetailLine):
 
     def __init__(self):
         super(SubtotalLine, self).__init__()
-        self.DetailType = "SubTotalLineDetail"
+        self.DetailType = "SubtotalLineDetail"
         self.SubtotalLineDetail = None
 
 
