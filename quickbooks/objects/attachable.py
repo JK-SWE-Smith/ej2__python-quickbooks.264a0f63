@@ -44,10 +44,11 @@ class Attachable(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEnti
         return self.FileName
 
     def to_ref(self):
-        ref = Ref()
-        ref.name = self.FileName
-        ref.type = self.qbo_object_name
-        ref.value = self.Id
+        """TODO: Implement this function"""
+        ref = AttachableRef()
+        ref.Id = self.Id
+        ref.Name = self.FileName
+        ref.Type = self.qbo_object_name
         return ref
 
     def save(self, qb=None):
