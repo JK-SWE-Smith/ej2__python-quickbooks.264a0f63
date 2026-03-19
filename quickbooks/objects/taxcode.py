@@ -46,7 +46,6 @@ class TaxCode(QuickbooksTransactionEntity, QuickbooksBaseObject, ReadMixin, List
 
     def __init__(self):
         super(TaxCode, self).__init__()
-        # All values are readonly - TaxCodes are created with the taxservice api
         self.Name = None
         self.Description = None
         self.Taxable = None
@@ -63,7 +62,7 @@ class TaxCode(QuickbooksTransactionEntity, QuickbooksBaseObject, ReadMixin, List
         ref = Ref()
 
         ref.type = self.qbo_object_name
-        ref.value = self.Id
+        ref.value = self.Name
         ref.name = self.Name
 
         return ref
