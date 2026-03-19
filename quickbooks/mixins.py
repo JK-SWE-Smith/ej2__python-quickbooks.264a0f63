@@ -334,8 +334,6 @@ class ListMixin(object):
         :param qb:
         :return: Returns list
         """
-        if not qb:
-            qb = QuickBooks()
 
         json_data = qb.query(select)
 
@@ -345,10 +343,6 @@ class ListMixin(object):
             object_name = cls.qbo_json_object_name
         else:
             object_name = cls.qbo_object_name
-
-        if object_name in json_data["QueryResponse"]:
-            for item_json in json_data["QueryResponse"][object_name]:
-                obj_list.append(cls.from_json(item_json))
 
         return obj_list
 
