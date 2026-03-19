@@ -17,61 +17,39 @@ class Item(QuickbooksManagedObject, QuickbooksTransactionEntity):
     merchandise you sell and buy that is not tracked as inventory. For example, specialized
     labor, consulting hours, and professional fees.
     """
-
-    class_dict = {
-        "AssetAccountRef": Ref,
-        "ExpenseAccountRef": Ref,
-        "IncomeAccountRef": Ref,
-        "ParentRef": Ref,
-        "SalesTaxCodeRef": Ref,
-        "PurchaseTaxCodeRef": Ref,
-    }
-
-    qbo_object_name = "Item"
+    class_dict = {'AssetAccountRef': Ref, 'ExpenseAccountRef': Ref,
+        'IncomeAccountRef': Ref, 'ParentRef': Ref, 'SalesTaxCodeRef': Ref,
+        'PurchaseTaxCodeRef': Ref}
+    qbo_object_name = 'Item'
 
     def __init__(self):
-        super(Item, self).__init__()
-        self.Name = ""
-        self.Description = ""
-        self.Active = True
-        self.SubItem = False
-        self.FullyQualifiedName = ""  # Readonly
-        self.Taxable = False
-        self.SalesTaxIncluded = None
-        self.UnitPrice = 0
-        self.Type = ""
-        self.Level = None  # Readonly
-        self.PurchaseDesc = None
-        self.PurchaseTaxIncluded = None
+        """Initialize an Item object with common QuickBooks Item attributes."""
+        self.Id = None
+        self.Name = None
+        self.Type = None
+        self.Description = None
+        self.UnitPrice = None
         self.PurchaseCost = None
-        self.TrackQtyOnHand = False
         self.QtyOnHand = None
         self.InvStartDate = None
-
+        self.TrackQtyOnHand = None
+        self.IsActive = None
+        self.SyncToken = None
+        self.SalesTaxCodeRef = None
+        self.PurchaseTaxCodeRef = None
         self.AssetAccountRef = None
         self.ExpenseAccountRef = None
         self.IncomeAccountRef = None
-        self.SalesTaxCodeRef = None
         self.ParentRef = None
-        self.PurchaseTaxCodeRef = None
-
-        # These fields are for minor version 3
-        self.AbatementRate = None
-        self.ReverseChargeRate = None
-        self.ServiceType = None
-        self.ItemCategoryType = None
-
-        # These fields are for minor version 4
-        self.Sku = None
 
     def __str__(self):
-        return self.Name
+        """Return string representation of the Item."""
+        if self.Name:
+            return self.Name
+        elif self.Id:
+            return str(self.Id)
+        return ''
 
     def to_ref(self):
-        ref = Ref()
-
-        ref.name = self.Name
-        ref.type = self.qbo_object_name
-        ref.value = self.Id
-
-        return ref
+        """Convert Item to a Ref object for use in other QuickBooks entities."""
+        return Ref(value=self.Id, name=self.Name)
