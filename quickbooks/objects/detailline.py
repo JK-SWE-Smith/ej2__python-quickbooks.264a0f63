@@ -165,19 +165,11 @@ class DescriptionOnlyLine(DetailLine):
 
 
 class AccountBasedExpenseLineDetail(QuickbooksBaseObject):
-    class_dict = {
-        "CustomerRef": Ref,
-        "AccountRef": Ref,
-        "TaxCodeRef": Ref,
-        "ClassRef": Ref,
-        "MarkupInfo": MarkupInfo,
-    }
+    class_dict = {'CustomerRef': Ref, 'AccountRef': Ref, 'TaxCodeRef': Ref,
+        'ClassRef': Ref, 'MarkupInfo': MarkupInfo}
 
     def __init__(self):
         super(AccountBasedExpenseLineDetail, self).__init__()
-        self.BillableStatus = None
-        self.TaxInclusiveAmt = 0
-
         self.CustomerRef = None
         self.AccountRef = None
         self.TaxCodeRef = None
@@ -185,7 +177,7 @@ class AccountBasedExpenseLineDetail(QuickbooksBaseObject):
         self.MarkupInfo = None
 
     def __str__(self):
-        return self.BillableStatus
+        return str(self.AccountRef)
 
 
 class AccountBasedExpenseLine(DetailLine):
