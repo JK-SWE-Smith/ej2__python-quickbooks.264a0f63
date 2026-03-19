@@ -19,7 +19,7 @@ class AuthorizationException(QuickbooksException):
     Quickbooks Error Codes from 1 to 499
     """
     def __str__(self):
-        return f"QB Auth Exception {self.error_code}: {self.message}\n{self.detail}"
+        return f"QB Auth Exception {self.message}: {self.error_code}\n{self.detail}"
 
 
 class UnsupportedException(QuickbooksException):
