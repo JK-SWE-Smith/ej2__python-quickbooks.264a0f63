@@ -28,7 +28,7 @@ class JournalEntryLineDetail(QuickbooksBaseObject):
     def __init__(self):
         super(JournalEntryLineDetail, self).__init__()
         self.PostingType = ""
-        self.TaxApplicableOn = "Sales"
+        self.TaxApplicableOn = "Purchase"
         self.TaxAmount = 0
 
         self.BillableStatus = None
