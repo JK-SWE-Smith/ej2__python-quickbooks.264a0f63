@@ -43,13 +43,14 @@ class Employee(QuickbooksManagedObject, QuickbooksTransactionEntity):
         self.EmailAddress = None
 
     def __str__(self):
-        return self.DisplayName
+        """TODO: Implement this function"""
+        return "{DisplayName} ({EmployeeNumber})".format(
+            DisplayName=self.DisplayName,
+            EmployeeNumber=self.EmployeeNumber
+        )
 
     def to_ref(self):
         ref = Ref()
-
-        ref.name = self.DisplayName
-        ref.type = self.qbo_object_name
         ref.value = self.Id
-
+        ref.name = self.DisplayName
         return ref
