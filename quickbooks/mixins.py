@@ -113,10 +113,6 @@ class SendMixin(object):
 
         end_point = "{0}/{1}/send".format(self.qbo_object_name.lower(), self.Id)
 
-        if send_to:
-            send_to = quote(send_to, safe='')
-            end_point = "{0}?sendTo={1}".format(end_point, send_to)
-
         results = qb.misc_operation(end_point, None, 'application/octet-stream')
 
         return results
