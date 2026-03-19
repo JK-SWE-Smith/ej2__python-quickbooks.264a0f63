@@ -266,7 +266,7 @@ class ListMixin(object):
             select = "SELECT * FROM {0}".format(cls.qbo_object_name)
 
         if order_by:
-            select += " ORDER BY {0}".format(order_by)
+            select += " ORDERBY {0}".format(order_by)
 
         if start_position:
             select += " STARTPOSITION {0}".format(start_position)
@@ -314,7 +314,7 @@ class ListMixin(object):
             where_clause = "WHERE " + where_clause
 
         if order_by:
-            order_by = " ORDERBY " + order_by
+            order_by = "ORDERBY " + order_by
 
         if start_position != "":
             start_position = " STARTPOSITION " + str(start_position)
