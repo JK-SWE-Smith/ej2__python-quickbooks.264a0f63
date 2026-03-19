@@ -9,39 +9,25 @@ class Account(QuickbooksManagedObject, QuickbooksTransactionEntity):
     update request; thus, making it inactive. In this type of delete, the record is not permanently deleted, but
     is hidden for display purposes. References to inactive objects are left intact.
     """
-
-    class_dict = {
-        "CurrencyRef": Ref,
-        "ParentRef": Ref,
-        "TaxCodeRef": Ref,
-    }
-
-    qbo_object_name = "Account"
+    class_dict = {'CurrencyRef': Ref, 'ParentRef': Ref, 'TaxCodeRef': Ref}
+    qbo_object_name = 'Account'
 
     def __init__(self):
-        super(Account, self).__init__()
-
-        self.Name = ""
-        self.SubAccount = False
-        self.FullyQualifiedName = ""
-        self.Active = True
-        self.Classification = None
+        """Initialize an Account object."""
+        super().__init__()
+        self.Name = None
         self.AccountType = None
-        self.AccountSubType = ""
-        self.Description = ""
-        self.AcctNum = ""
-        self.CurrentBalance = None  # Readonly
-        self.CurrentBalanceWithSubAccounts = None  # Readonly
+        self.AccountSubType = None
+        self.Active = True
+        self.Balance = None
         self.CurrencyRef = None
         self.ParentRef = None
         self.TaxCodeRef = None
 
     def __str__(self):
-        return self.FullyQualifiedName
+        """Return string representation of the Account."""
+        return "Account: {}".format(self.Name)
 
     def to_ref(self):
-        ref = Ref()
-        ref.name = self.FullyQualifiedName
-        ref.type = self.qbo_object_name
-        ref.value = self.Id
-        return ref
+        """Convert Account to a Ref object."""
+        return Ref(value=self.Id, name=self.Name)
