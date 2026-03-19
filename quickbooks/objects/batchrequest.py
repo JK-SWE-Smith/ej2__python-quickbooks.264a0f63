@@ -92,7 +92,7 @@ class BatchItemRequest(ToJsonMixin):
         self._original_object = obj
 
     def get_object(self):
-        return self._original_object
+        return self._object
 
 
 class IntuitBatchRequest(ToJsonMixin):
