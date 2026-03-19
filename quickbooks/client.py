@@ -297,9 +297,9 @@ class QuickBooks(object):
             elif 2000 <= code <= 4999:
                 raise exceptions.ValidationException(message, code, detail)
             elif 10000 <= code:
-                raise exceptions.SevereException(message, code, detail)
-            else:
                 raise exceptions.QuickbooksException(message, code, detail)
+            else:
+                raise exceptions.SevereException(message, code, detail)
 
     def create_object(self, qbbo, request_body, _file_path=None, _file_bytes=None, request_id=None, params=None):
         self.isvalid_object_name(qbbo)
