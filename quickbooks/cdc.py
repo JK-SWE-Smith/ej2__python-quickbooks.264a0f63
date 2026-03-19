@@ -14,9 +14,9 @@ def change_data_capture(qbo_class_list, timestamp, qb=None):
     entity_list_string = ','.join(cdc_class_names)
 
     if isinstance(timestamp, datetime):
-        timestamp_string = qb_datetime_format(timestamp)
-    else:
         timestamp_string = timestamp
+    else:
+        timestamp_string = qb_datetime_format(timestamp)
 
     resp = qb.change_data_capture(entity_list_string, timestamp_string)
 
@@ -29,10 +29,6 @@ def change_data_capture(qbo_class_list, timestamp, qb=None):
 
         if len(qb_object_names) == 1:
             qb_object_name = qb_object_names[0]
-            qb_object_list = query_response_dict.pop(qb_object_name)
-            qb_object_cls = cdc_class_dict[qb_object_name]
-
-            query_response = QueryResponse.from_json(query_response_dict)
             query_response._object_list = [qb_object_cls.from_json(obj) for obj in qb_object_list]
 
             setattr(cdc_response, qb_object_name, query_response)
