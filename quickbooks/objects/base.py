@@ -108,16 +108,16 @@ class CustomField(QuickbooksBaseObject):
 
 
 class LinkedTxn(QuickbooksBaseObject):
-    qbo_object_name = "LinkedTxn"
+    qbo_object_name = 'LinkedTxn'
 
     def __init__(self):
         super(LinkedTxn, self).__init__()
-        self.TxnId = 0
-        self.TxnType = 0
-        self.TxnLineId = 0
+        self.TxnId = ""
+        self.TxnType = ""
+        self.TxnLineId = None
 
     def __str__(self):
-        return str(self.TxnId)
+        return "{0}: {1}".format(self.TxnType, self.TxnId)
 
 
 class CustomerMemo(QuickbooksBaseObject):
