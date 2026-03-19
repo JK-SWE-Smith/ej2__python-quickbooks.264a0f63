@@ -298,7 +298,7 @@ class ListMixin(object):
         :param qb:
         :return: Filtered list
         """
-        return cls.where(build_choose_clause(choices, field), qb=qb)
+        return cls.where(build_choose_clause(field, choices), qb=qb)
 
     @classmethod
     def where(cls, where_clause="", order_by="", start_position="", max_results="", qb=None):
