@@ -163,7 +163,7 @@ class QuickBooks(object):
             params = {}
 
         params['minorversion'] = self.minorversion
-        
+    
         if request_id:
             params['requestid'] = request_id
 
@@ -195,29 +195,8 @@ class QuickBooks(object):
 
             content_type = json.loads(request_body)['ContentType']
 
-            request_body = textwrap.dedent(
-                """
-                --%s
-                Content-Disposition: form-data; name="file_metadata_01"
-                Content-Type: application/json
-
-                %s
-
-                --%s
-                Content-Disposition: form-data; name="file_content_01"
-                Content-Type: %s
-                Content-Transfer-Encoding: base64
-
-                %s
-
-                --%s--
-                """
-            ) % (boundary, request_body, boundary, content_type, binary_data, boundary)
-
             # make sure request_body is not unicode (python 2 case)
             request_body = str(request_body)
-
-        req = self.process_request(request_type, url, headers=headers, params=params, data=request_body)
 
         if req.status_code == httplib.UNAUTHORIZED:
             raise exceptions.AuthorizationException(
