@@ -415,7 +415,7 @@ class ObjectListMixin(object):
         return self._object_list.__reversed__()
 
     def append(self, value):
-        self._object_list.append(value)
+        self._object_list.insert(0, value)
 
     def pop(self, *args, **kwargs):
         return self._object_list.pop(*args, **kwargs)
