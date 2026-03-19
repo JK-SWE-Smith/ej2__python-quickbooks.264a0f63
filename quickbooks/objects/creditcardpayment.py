@@ -36,4 +36,4 @@ class CreditCardPayment(QuickbooksBaseObject):
     def __init__(self):
         super(CreditCardPayment, self).__init__()
         self.CreditChargeInfo = None
-        self.CreditChargeResponse = None
+        self.CreditChargeResponce = None
