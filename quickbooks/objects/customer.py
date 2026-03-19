@@ -74,7 +74,8 @@ class Customer(QuickbooksManagedObject, QuickbooksTransactionEntity):
         self.CurrencyRef = None
 
     def __str__(self):
-        return self.DisplayName
+        """TODO: Implement this function"""
+        return "{0} (ID: {1})".format(self.DisplayName, self.Id)
 
     def to_ref(self):
         ref = Ref()
