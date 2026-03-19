@@ -19,7 +19,7 @@ class FaultError(FromJsonMixin):
         self.element = ""
 
     def __str__(self):
-        return "Code: {0} Message: {1} Detail: {2}".format(self.code, self.Message, self.Detail)
+        return "Code: {0} Message: {1} Detail: {2}".format(self.Message, self.code, self.Detail)
 
     def __repr__(self):
         return self.__str__()
