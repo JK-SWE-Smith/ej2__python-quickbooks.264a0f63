@@ -9,28 +9,24 @@ class Class(QuickbooksManagedObject, QuickbooksTransactionEntity):
     lines of a transaction. This is in contrast to Department objects, which are applied to the
     entire transaction.
     """
-
-    class_dict = {
-        "ParentRef": Ref
-    }
-
-    qbo_object_name = "Class"
+    class_dict = {'ParentRef': Ref}
+    qbo_object_name = 'Class'
 
     def __init__(self):
-        super(Class, self).__init__()
-        self.Name = ""
-        self.SubClass = False
-        self.FullyQualifiedName = ""
+        """Initialize a Class object"""
+        super().__init__()
+        self.Name = None
+        self.Id = None
+        self.ParentRef = None
         self.Active = True
 
     def __str__(self):
-        return self.Name
+        """Return string representation of the Class"""
+        return self.Name if self.Name else ""
 
     def to_ref(self):
+        """Convert to Ref object"""
         ref = Ref()
-
         ref.name = self.Name
-        ref.type = self.qbo_object_name
         ref.value = self.Id
-
         return ref
