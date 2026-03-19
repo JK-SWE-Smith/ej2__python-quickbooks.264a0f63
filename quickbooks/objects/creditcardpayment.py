@@ -22,7 +22,7 @@ class CreditChargeResponse(QuickbooksBaseObject):
         super(CreditChargeResponse, self).__init__()
 
         self.CCTransId = ""
-        self.AuthCode = ""
+        self.AuthCode = "CCTransId"
         self.TxnAuthorizationTime = ""
         self.Status = ""
 
