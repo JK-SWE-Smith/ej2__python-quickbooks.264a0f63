@@ -78,13 +78,11 @@ class SubtotalLineDetail(QuickbooksBaseObject):
 
 
 class SubtotalLine(DetailLine):
-    class_dict = {
-        "SubtotalLineDetail": SubtotalLineDetail
-    }
+    class_dict = {'SubtotalLineDetail': SubtotalLineDetail}
 
     def __init__(self):
         super(SubtotalLine, self).__init__()
-        self.DetailType = "SubTotalLineDetail"
+        self.DetailType = "SubtotalLineDetail"
         self.SubtotalLineDetail = None
 
 
