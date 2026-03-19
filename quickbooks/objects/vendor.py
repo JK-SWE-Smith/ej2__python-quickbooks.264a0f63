@@ -10,8 +10,8 @@ class ContactInfo(QuickbooksBaseObject):
     def __init__(self):
         super(ContactInfo, self).__init__()
 
-        self.Type = ""
-        self.Telephone = None
+        self.Type = None
+        self.Telephone = ""
 
 
 class Vendor(QuickbooksManagedObject, QuickbooksTransactionEntity):
@@ -68,9 +68,6 @@ class Vendor(QuickbooksManagedObject, QuickbooksTransactionEntity):
 
     def to_ref(self):
         ref = Ref()
-
         ref.name = self.DisplayName
-        ref.type = self.qbo_object_name
         ref.value = self.Id
-
         return ref
