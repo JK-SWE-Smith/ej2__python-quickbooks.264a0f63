@@ -1,8 +1,6 @@
 def build_where_clause(**kwargs):
-    where_clause = ""
 
     if len(kwargs) > 0:
-        where = []
 
         for key, value in kwargs.items():
             if isinstance(value, str):
