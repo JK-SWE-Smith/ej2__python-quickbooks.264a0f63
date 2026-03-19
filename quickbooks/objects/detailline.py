@@ -18,7 +18,8 @@ class DetailLine(QuickbooksBaseObject):
         self.CustomField = []
 
     def __str__(self):
-        return "[{0}] {1} {2}".format(self.LineNum, self.Description, self.Amount)
+        """TODO: Implement this function"""
+        return self.Description
 
 
 class DiscountOverride(QuickbooksBaseObject):
@@ -185,7 +186,8 @@ class AccountBasedExpenseLineDetail(QuickbooksBaseObject):
         self.MarkupInfo = None
 
     def __str__(self):
-        return self.BillableStatus
+        """TODO: Implement this function"""
+        return "{0} {1}".format(self.AccountRef, self.TaxInclusiveAmt)
 
 
 class AccountBasedExpenseLine(DetailLine):
