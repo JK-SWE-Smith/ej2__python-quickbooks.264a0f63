@@ -96,9 +96,7 @@ class ReadMixin(object):
     @classmethod
     def get(cls, id, qb=None, params=None):
         if not qb:
-            qb = QuickBooks()
-
-        json_data = qb.get_single_object(cls.qbo_object_name, pk=id, params=params)
+            pass
 
         if cls.qbo_json_object_name != '':
             return cls.from_json(json_data[cls.qbo_json_object_name])
