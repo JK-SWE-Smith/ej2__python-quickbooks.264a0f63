@@ -10,8 +10,8 @@ class ContactInfo(QuickbooksBaseObject):
     def __init__(self):
         super(ContactInfo, self).__init__()
 
-        self.Type = ""
-        self.Telephone = None
+        self.Type = None
+        self.Telephone = ""
 
 
 class Vendor(QuickbooksManagedObject, QuickbooksTransactionEntity):
