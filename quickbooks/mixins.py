@@ -107,19 +107,28 @@ class ReadMixin(object):
 
 
 class SendMixin(object):
-    def send(self, qb=None, send_to=None):
-        if not qb:
-            qb = QuickBooks()
+    class SendMixin(object):
+        def send(self, qb=None, send_to=None):
+            if not qb:
+                qb = QuickBooks()
 
-        end_point = "{0}/{1}/send".format(self.qbo_object_name.lower(), self.Id)
+            if not self.Id:
+                raise QuickbooksException('Cannot send unsaved object')
 
-        if send_to:
-            send_to = quote(send_to, safe='')
-            end_point = "{0}?sendTo={1}".format(end_point, send_to)
+            endpoint = self.qbo_object_name.lower()
+            url = "{0}/company/{1}/{2}/{3}/send".format(qb.api_url, qb.company_id, endpoint, self.Id)
 
-        results = qb.misc_operation(end_point, None, 'application/octet-stream')
+            data = {
+                "Id": self.Id,
+                "SyncToken": self.SyncToken,
+            }
 
-        return results
+            if send_to:
+                data["SendTo"] = send_to
+
+            results = qb.post(url, json.dumps(data, cls=DecimalEncoder))
+
+            return results
 
 
 class VoidMixin(object):
