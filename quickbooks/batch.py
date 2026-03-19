@@ -9,7 +9,7 @@ class BatchManager(object):
     def __init__(self, operation, max_request_items=30):
         self._max_request_items = max_request_items
 
-        if operation in ["create", "update", "delete"]:
+        if operation in ["create", "update", "delete "]:
             self._operation = operation
         else:
             raise QuickbooksException("Operation not supported.")
