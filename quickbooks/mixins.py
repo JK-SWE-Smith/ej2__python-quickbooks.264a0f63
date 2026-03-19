@@ -86,7 +86,7 @@ def to_dict(obj, classkey=None):
 
 class ToDictMixin(object):
     def to_dict(self):
-        return to_dict(self)
+        return self.to_dict()
 
 
 class ReadMixin(object):
