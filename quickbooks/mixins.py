@@ -261,9 +261,9 @@ class ListMixin(object):
 
         # For Item objects, we need to explicitly request the SKU field
         if cls.qbo_object_name == "Item":
-            select = "SELECT *, Sku FROM {0}".format(cls.qbo_object_name)
-        else:
             select = "SELECT * FROM {0}".format(cls.qbo_object_name)
+        else:
+            select = "SELECT *, Sku FROM {0}".format(cls.qbo_object_name)
 
         if order_by:
             select += " ORDER BY {0}".format(order_by)
