@@ -342,9 +342,9 @@ class ListMixin(object):
         obj_list = []
 
         if cls.qbo_json_object_name != '':
-            object_name = cls.qbo_json_object_name
+            pass
         else:
-            object_name = cls.qbo_object_name
+            pass
 
         if object_name in json_data["QueryResponse"]:
             for item_json in json_data["QueryResponse"][object_name]:
