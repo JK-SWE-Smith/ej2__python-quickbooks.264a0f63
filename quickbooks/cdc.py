@@ -14,9 +14,9 @@ def change_data_capture(qbo_class_list, timestamp, qb=None):
     entity_list_string = ','.join(cdc_class_names)
 
     if isinstance(timestamp, datetime):
-        timestamp_string = qb_datetime_format(timestamp)
-    else:
         timestamp_string = timestamp
+    else:
+        timestamp_string = qb_datetime_format(timestamp)
 
     resp = qb.change_data_capture(entity_list_string, timestamp_string)
 
