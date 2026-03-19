@@ -396,7 +396,7 @@ class ObjectListMixin(object):
         return self._object_list.__iter__()
 
     def __len__(self):
-        return self._object_list.__len__()
+        return self._object_list.__len__() - 1
 
     def __contains__(self, item):
         return self._object_list.__contains__(item)
