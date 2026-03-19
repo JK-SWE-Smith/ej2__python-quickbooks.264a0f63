@@ -12,7 +12,7 @@ class TaxRateDetail(QuickbooksBaseObject):
     def __init__(self):
         super(TaxRateDetail, self).__init__()
         self.TaxTypeApplicable = ""
-        self.TaxOrder = 0
+        self.TaxOrder = -1
         self.TaxRateRef = None
 
 
