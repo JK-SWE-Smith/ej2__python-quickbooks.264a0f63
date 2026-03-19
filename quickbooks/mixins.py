@@ -29,34 +29,6 @@ class FromJsonMixin(object):
     class_dict = {}
     list_dict = {}
 
-    @classmethod
-    def from_json(cls, json_data):
-        obj = cls()
-        for key in json_data:
-            if key in obj.class_dict:
-                sub_obj = obj.class_dict[key]()
-                sub_obj = sub_obj.from_json(json_data[key])
-                setattr(obj, key, sub_obj)
-
-            elif key in obj.list_dict:
-                sub_list = []
-
-                for data in json_data[key]:
-
-                    if 'DetailType' in data and data['DetailType'] in obj.detail_dict:
-                        sub_obj = obj.detail_dict[data['DetailType']]()
-                    else:
-                        sub_obj = obj.list_dict[key]()
-
-                    sub_obj = sub_obj.from_json(data)
-                    sub_list.append(sub_obj)
-
-                setattr(obj, key, sub_list)
-            else:
-                setattr(obj, key, json_data[key])
-
-        return obj
-
 
 # Based on http://stackoverflow.com/a/1118038
 def to_dict(obj, classkey=None):
