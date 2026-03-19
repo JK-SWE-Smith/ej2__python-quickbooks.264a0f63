@@ -6,13 +6,11 @@ from ..mixins import DeleteMixin
 
 
 class Entity(QuickbooksBaseObject):
-    class_dict = {
-        "EntityRef": Ref
-    }
+    class_dict = {'EntityRef': Ref}
 
     def __init__(self):
+        """TODO: Implement this function"""
         super(Entity, self).__init__()
-        self.Type = ""
         self.EntityRef = None
 
 
