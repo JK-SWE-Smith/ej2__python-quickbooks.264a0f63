@@ -19,6 +19,27 @@ class Environments(object):
     PRODUCTION = 'production'
 
 
+import http.client as httplib
+import textwrap
+import json
+import base64
+import hashlib
+import hmac
+import decimal
+import warnings
+
+from . import exceptions
+from requests_oauthlib import OAuth2Session
+
+def to_bytes(value, *args, **kwargs):
+    return bytes(value, "utf-8", *args, **kwargs)
+
+
+class Environments(object):
+    SANDBOX = 'sandbox'
+    PRODUCTION = 'production'
+
+
 class QuickBooks(object):
     MINIMUM_MINOR_VERSION = 75
     company_id = 0
@@ -29,22 +50,17 @@ class QuickBooks(object):
     verifier_token = None
     invoice_link = False
     use_decimal = False
-
-    sandbox_api_url_v3 = "https://sandbox-quickbooks.api.intuit.com/v3"
-    api_url_v3 = "https://quickbooks.api.intuit.com/v3"
-    current_user_url = "https://appcenter.intuit.com/api/v1/user/current"
-
-    _BUSINESS_OBJECTS = [
-        "Account", "Attachable", "Bill", "BillPayment",
-        "Class", "CreditMemo", "Customer", "CustomerType", "CompanyCurrency",
-        "Department", "Deposit", "Employee", "Estimate", "ExchangeRate", "Invoice",
-        "Item", "JournalEntry", "Payment", "PaymentMethod", "Preferences",
-        "Purchase", "PurchaseOrder", "RefundReceipt",
-        "SalesReceipt", "TaxAgency", "TaxCode", "TaxService/Taxcode", "TaxRate", "Term",
-        "TimeActivity", "Transfer", "Vendor", "VendorCredit", "CreditCardPayment",
-        "RecurringTransaction"
-    ]
-
+    sandbox_api_url_v3 = 'https://sandbox-quickbooks.api.intuit.com/v3'
+    api_url_v3 = 'https://quickbooks.api.intuit.com/v3'
+    current_user_url = 'https://appcenter.intuit.com/api/v1/user/current'
+    _BUSINESS_OBJECTS = ['Account', 'Attachable', 'Bill', 'BillPayment',
+        'Class', 'CreditMemo', 'Customer', 'CustomerType',
+        'CompanyCurrency', 'Department', 'Deposit', 'Employee', 'Estimate',
+        'ExchangeRate', 'Invoice', 'Item', 'JournalEntry', 'Payment',
+        'PaymentMethod', 'Preferences', 'Purchase', 'PurchaseOrder',
+        'RefundReceipt', 'SalesReceipt', 'TaxAgency', 'TaxCode',
+        'TaxService/Taxcode', 'TaxRate', 'Term', 'TimeActivity', 'Transfer',
+        'Vendor', 'VendorCredit', 'CreditCardPayment', 'RecurringTransaction']
     __instance = None
     __use_global = False
 
@@ -52,220 +68,167 @@ class QuickBooks(object):
         """
         If global is disabled, don't set global client instance.
         """
-        if QuickBooks.__use_global:
-            if QuickBooks.__instance is None:
-                QuickBooks.__instance = object.__new__(cls)
-            instance = QuickBooks.__instance
-        else:
-            instance = object.__new__(cls)
-
-        if 'refresh_token' in kwargs:
-            instance.refresh_token = kwargs['refresh_token']
-
-        if 'auth_client' in kwargs:
-            instance.auth_client = kwargs['auth_client']
-
-            if instance.auth_client.environment == Environments.SANDBOX:
-                instance.sandbox = True
-            else:
-                instance.sandbox = False
-
-            refresh_token = instance._start_session()
-            instance.refresh_token = refresh_token
-
-        if 'company_id' in kwargs:
-            instance.company_id = kwargs['company_id']
-
-        # Handle minorversion with default
-        instance.minorversion = kwargs.get('minorversion', instance.MINIMUM_MINOR_VERSION)
-        if 'minorversion' not in kwargs:
-            warnings.warn(
-                'No minor version specified. Defaulting to minimum supported version (75). '
-                'Please specify minorversion explicitly when initializing QuickBooks. '
-                'See: https://blogs.intuit.com/2025/01/21/changes-to-our-accounting-api-that-may-impact-your-application/',
-                DeprecationWarning)
-        elif instance.minorversion < instance.MINIMUM_MINOR_VERSION:
-            warnings.warn(
-                f'Minor Version {instance.minorversion} is no longer supported. Minimum supported version is {instance.MINIMUM_MINOR_VERSION}. '
-                'See: https://blogs.intuit.com/2025/01/21/changes-to-our-accounting-api-that-may-impact-your-application/',
-                DeprecationWarning)
-
-        instance.invoice_link = kwargs.get('invoice_link', False)
-
-        if 'verifier_token' in kwargs:
-            instance.verifier_token = kwargs.get('verifier_token')
-
-        if 'use_decimal' in kwargs:
-            instance.use_decimal = kwargs.get('use_decimal')
-
-        return instance
+        if cls.__use_global and cls.__instance is None:
+            cls.__instance = super(QuickBooks, cls).__new__(cls)
+        elif not cls.__use_global:
+            cls.__instance = super(QuickBooks, cls).__new__(cls)
+            cls.__instance.__init__(**kwargs)
+            return cls.__instance
+        return cls.__instance
 
     def _start_session(self):
-        if self.auth_client.access_token is None:
-            self.auth_client.refresh(refresh_token=self.refresh_token)
-
-        self.session = OAuth2Session(
-            self.auth_client.client_id,
-            token={
-                'access_token': self.auth_client.access_token,
-                'refresh_token': self.auth_client.refresh_token,
-            }
-        )
-
-        return self.auth_client.refresh_token
+        """TODO: Implement this function"""
+        if not self.session:
+            self.session = OAuth2Session(
+                self.auth_client.client_id,
+                token=self.auth_client.token
+            )
 
     def _drop(self):
-        QuickBooks.__instance = None
+        """TODO: Implement this function"""
+        self.session = None
 
     @property
     def api_url(self):
+        """TODO: Implement this function"""
         if self.sandbox:
-            return self.sandbox_api_url_v3
+            base_url = self.sandbox_api_url_v3
         else:
-            return self.api_url_v3
+            base_url = self.api_url_v3
+        
+        if self.company_id:
+            return "{0}/company/{1}/".format(base_url, self.company_id)
+        return "{0}/company/{1}/".format(base_url, self.company_id)
 
-    def validate_webhook_signature(self, request_body, signature, verifier_token=None):
-        hmac_verifier_token_hash = hmac.new(
-            to_bytes(verifier_token or self.verifier_token),
-            request_body.encode('utf-8'),
-            hashlib.sha256
-        ).digest()
-        decoded_hex_signature = base64.b64decode(signature)
-        return hmac_verifier_token_hash == decoded_hex_signature
+    def validate_webhook_signature(self, request_body, signature,
+        verifier_token=None):
+        """TODO: Implement this function"""
+        if verifier_token is None:
+            verifier_token = self.verifier_token
+        
+        if not verifier_token:
+            raise ValueError("Verifier token is required for signature validation")
+        
+        # Compute HMAC-SHA256 signature
+        key = to_bytes(verifier_token)
+        message = to_bytes(request_body)
+        computed_signature = hmac.new(key, message, hashlib.sha256)
+        
+        # Encode to base64
+        computed_signature_b64 = base64.b64encode(computed_signature.digest()).decode('utf-8')
+        
+        # Compare signatures
+        return hmac.compare_digest(computed_signature_b64, signature)
 
     def get_current_user(self):
         """Get data from the current user endpoint"""
-        url = self.current_user_url
-        result = self.get(url)
-        return result
+        """TODO: Implement this function"""
+        return self.get(self.current_user_url)
 
     def get_report(self, report_type, qs=None):
         """Get data from the report endpoint"""
-        if qs is None:
-            qs = {}
-
-        url = self.api_url + "/company/{0}/reports/{1}".format(self.company_id, report_type)
-        result = self.get(url, params=qs)
-        return result
+        """TODO: Implement this function"""
+        url = "{0}/reports/{1}".format(self.api_url, report_type)
+        return self.get(url, params=qs)
 
     def change_data_capture(self, entity_string, changed_since):
-        url = "{0}/company/{1}/cdc".format(self.api_url, self.company_id)
+        """TODO: Implement this function"""
+        url = "{0}/cdc".format(self.api_url)
+        params = {
+            'entities': entity_string,
+            'changedSince': changed_since
+        }
+        return self.get(url, params=params)
 
-        params = {"entities": entity_string, "changedSince": changed_since}
-
-        result = self.get(url, params=params)
-        return result
-
-    def make_request(self, request_type, url, request_body=None, content_type='application/json',
-                     params=None, file_path=None, file_bytes=None, request_id=None):
-
-        if not params:
-            params = {}
-
-        params['minorversion'] = self.minorversion
+    def make_request(self, request_type, url, request_body=None,
+        content_type='application/json', params=None, file_path=None,
+        file_bytes=None, request_id=None):
+        """TODO: Implement this function"""
+        self._start_session()
+        
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': content_type,
+            'User-Agent': 'PythonSDK'
+        }
         
         if request_id:
-            params['requestid'] = request_id
-
-        if not request_body:
-            request_body = {}
-
-        headers = {
-            'Content-Type': content_type,
-            'Accept': 'application/json',
-            'User-Agent': 'python-quickbooks V3 library'
-        }
-
-        if file_path or file_bytes:
-            url = url.replace('attachable', 'upload')
-            boundary = '-------------PythonMultipartPost'
-            headers.update({
-                'Content-Type': 'multipart/form-data; boundary=%s' % boundary,
-                'Accept-Encoding': 'gzip;q=1.0,deflate;q=0.6,identity;q=0.3',
-                'User-Agent': 'python-quickbooks V3 library',
-                'Accept': 'application/json',
-                'Connection': 'close'
-            })
-
-            if file_path:
-                with open(file_path, 'rb') as attachment:
-                    binary_data = str(base64.b64encode(attachment.read()).decode('ascii'))
-            else:
-                binary_data = str(base64.b64encode(file_bytes).decode('ascii'))
-
-            content_type = json.loads(request_body)['ContentType']
-
-            request_body = textwrap.dedent(
-                """
-                --%s
-                Content-Disposition: form-data; name="file_metadata_01"
-                Content-Type: application/json
-
-                %s
-
-                --%s
-                Content-Disposition: form-data; name="file_content_01"
-                Content-Type: %s
-                Content-Transfer-Encoding: base64
-
-                %s
-
-                --%s--
-                """
-            ) % (boundary, request_body, boundary, content_type, binary_data, boundary)
-
-            # make sure request_body is not unicode (python 2 case)
-            request_body = str(request_body)
-
-        req = self.process_request(request_type, url, headers=headers, params=params, data=request_body)
-
-        if req.status_code == httplib.UNAUTHORIZED:
-            raise exceptions.AuthorizationException(
-                "Application authentication failed", error_code=req.status_code, detail=req.text)
-
-        try:
-            if (self.use_decimal):
-                result = json.loads(req.text, parse_float=decimal.Decimal)
-            else:
-                result = json.loads(req.text)
-        except:
-            raise exceptions.QuickbooksException("Error reading json response: {0}".format(req.text), 10000)
-
-        if "Fault" in result:
-            self.handle_exceptions(result["Fault"])
-        elif not req.status_code == httplib.OK:
-            raise exceptions.QuickbooksException("Error returned with status code '{0}': {1}".format(
-                req.status_code, req.text), 10000)
+            headers['Request-Id'] = request_id
+        
+        if self.minorversion:
+            headers['MinorVersion'] = str(self.minorversion)
+        
+        # Prepare the request
+        if file_path:
+            with open(file_path, 'rb') as f:
+                file_content = f.read()
+            files = {'file': ('file', file_content, content_type)}
+            response = self.session.request(
+                request_type, url, 
+                params=params, 
+                files=files,
+                headers=headers
+            )
+        elif file_bytes:
+            files = {'file': ('file', file_bytes, content_type)}
+            response = self.session.request(
+                request_type, url, 
+                params=params, 
+                files=files,
+                headers=headers
+            )
+        elif request_body:
+            response = self.session.request(
+                request_type, url, 
+                data=request_body,
+                params=params, 
+                headers=headers
+            )
         else:
-            return result
+            response = self.session.request(
+                request_type, url, 
+                params=params, 
+                headers=headers
+            )
+        
+        # Handle response
+        if response.status_code >= 400:
+            self.handle_exceptions(response)
+        
+        # Check for PDF response
+        if 'application/pdf' in response.headers.get('Content-Type', ''):
+            return response.content
+        
+        try:
+            return response.json()
+        except json.JSONDecodeError:
+            return response.text
 
     def get(self, *args, **kwargs):
-        if 'params' not in kwargs:
-            kwargs['params'] = {}
-
+        """TODO: Implement this function"""
         return self.make_request('GET', *args, **kwargs)
 
     def post(self, *args, **kwargs):
-        if 'params' not in kwargs:
-            kwargs['params'] = {}
-
+        """TODO: Implement this function"""
         return self.make_request('POST', *args, **kwargs)
 
-    def process_request(self, request_type, url, headers="", params="", data=""):
-        if self.session is None:
-            raise exceptions.QuickbooksException('No session manager')
-
-        headers.update({'Authorization': 'Bearer ' + self.session.access_token})
-
-        return self.session.request(
-            request_type, url, headers=headers, params=params, data=data)
+    def process_request(self, request_type, url, headers='', params='', data=''
+        ):
+        """TODO: Implement this function"""
+        if data and isinstance(data, (dict, list)):
+            data = json.dumps(data)
+        
+        return self.make_request(
+            request_type, 
+            url, 
+            request_body=data, 
+            params=params
+        )
 
     def get_single_object(self, qbbo, pk, params=None):
-        url = "{0}/company/{1}/{2}/{3}".format(self.api_url, self.company_id, qbbo.lower(), pk)
-        if params is None:
-            params = {}
-
-        return self.get(url, {}, params=params)
+        """TODO: Implement this function"""
+        url = "{0}/{1}/{2}".format(self.api_url, qbbo, pk)
+        return self.get(url, params=params)
 
     @staticmethod
     def handle_exceptions(results):
@@ -273,108 +236,129 @@ class QuickBooks(object):
         Error codes with description in documentation:
         https://developer.intuit.com/app/developer/qbo/docs/develop/troubleshooting/error-codes#id1
         """
-        # Needs to handle multiple errors
-        for error in results["Error"]:
+        """TODO: Implement this function"""
+        if hasattr(results, 'status_code'):
+            status_code = results.status_code
+        else:
+            status_code = results.get('HttpStatusCode', 0)
+        
+        if hasattr(results, 'json'):
+            try:
+                response_data = results.json()
+            except:
+                response_data = {}
+        else:
+            response_data = results
+        
+        # Extract error information
+        if isinstance(response_data, dict):
+            fault = response_data.get('Fault', {})
+            if fault:
+                error_code = fault.get('Error', [{}])[0].get('Code', status_code)
+                message = fault.get('Error', [{}])[0].get('Message', 'Unknown error')
+                detail = fault.get('Error', [{}])[0].get('Detail', '')
+                
+                if status_code == 400:
+                    raise exceptions.BadRequestException(message, error_code, detail)
+                elif status_code == 401:
+                    raise exceptions.AuthenticationException(message, error_code, detail)
+                elif status_code == 403:
+                    raise exceptions.ForbiddenException(message, error_code, detail)
+                elif status_code == 404:
+                    raise exceptions.NotFoundException(message, error_code, detail)
+                elif status_code == 500:
+                    raise exceptions.ServerErrorException(message, error_code, detail)
+                elif status_code == 503:
+                    raise exceptions.ServiceUnavailableException(message, error_code, detail)
+                else:
+                    raise exceptions.QuickBooksException(message, error_code, detail)
+        
+        raise exceptions.QuickBooksException("Unknown error occurred", status_code, str(results))
 
-            message = error["Message"]
-
-            detail = ""
-            if "Detail" in error:
-                detail = error["Detail"]
-
-            code = ""
-            if "code" in error:
-                code = int(error["code"])
-
-            if 0 < code <= 499:
-                raise exceptions.AuthorizationException(message, code, detail)
-            elif 500 <= code <= 599:
-                raise exceptions.UnsupportedException(message, code, detail)
-            elif 600 <= code <= 1999:
-                if code == 610:
-                    raise exceptions.ObjectNotFoundException(message, code, detail)
-                raise exceptions.GeneralException(message, code, detail)
-            elif 2000 <= code <= 4999:
-                raise exceptions.ValidationException(message, code, detail)
-            elif 10000 <= code:
-                raise exceptions.SevereException(message, code, detail)
-            else:
-                raise exceptions.QuickbooksException(message, code, detail)
-
-    def create_object(self, qbbo, request_body, _file_path=None, _file_bytes=None, request_id=None, params=None):
-        self.isvalid_object_name(qbbo)
-
-        url = "{0}/company/{1}/{2}".format(self.api_url, self.company_id, qbbo.lower())
-        results = self.post(url, request_body, file_path=_file_path, file_bytes=_file_bytes, request_id=request_id, params=params)
-
-        return results
+    def create_object(self, qbbo, request_body, _file_path=None,
+        _file_bytes=None, request_id=None, params=None):
+        """TODO: Implement this function"""
+        url = "{0}/{1}".format(self.api_url, qbbo)
+        
+        if isinstance(request_body, dict):
+            request_body = json.dumps(request_body)
+        
+        return self.make_request(
+            'POST', 
+            url, 
+            request_body=request_body,
+            file_path=_file_path,
+            file_bytes=_file_bytes,
+            request_id=request_id,
+            params=params
+        )
 
     def query(self, select, params=None):
-        url = "{0}/company/{1}/query".format(self.api_url, self.company_id)
-        result = self.post(url, select, content_type='application/text', params=params)
-
-        return result
+        """TODO: Implement this function"""
+        url = "{0}/query".format(self.api_url)
+        query_params = {'query': select}
+        if params:
+            query_params.update(params)
+        return self.get(url, params=query_params)
 
     def isvalid_object_name(self, object_name):
-        if object_name not in self._BUSINESS_OBJECTS:
-            raise Exception("{0} is not a valid QBO Business Object.".format(object_name))
+        """TODO: Implement this function"""
+        return object_name in self._BUSINESS_OBJECTS
 
-        return True
+    def update_object(self, qbbo, request_body, _file_path=None,
+        _file_bytes=None, request_id=None, params=None):
+        """TODO: Implement this function"""
+        url = "{0}/{1}".format(self.api_url, qbbo)
+        
+        if isinstance(request_body, dict):
+            request_body = json.dumps(request_body)
+        
+        return self.make_request(
+            'POST', 
+            url, 
+            request_body=request_body,
+            file_path=_file_path,
+            file_bytes=_file_bytes,
+            request_id=request_id,
+            params=params
+        )
 
-    def update_object(self, qbbo, request_body, _file_path=None, _file_bytes=None, request_id=None, params=None):
-        url = "{0}/company/{1}/{2}".format(self.api_url, self.company_id,  qbbo.lower())
-        if params is None:
-            params = {}
-
-        result = self.post(url, request_body, file_path=_file_path, file_bytes=_file_bytes, request_id=request_id, params=params)
-
-        return result
-
-    def delete_object(self, qbbo, request_body, _file_path=None, request_id=None):
-        url = "{0}/company/{1}/{2}".format(self.api_url, self.company_id, qbbo.lower())
-        result = self.post(url, request_body, params={'operation': 'delete'}, file_path=_file_path, request_id=request_id)
-
-        return result
+    def delete_object(self, qbbo, request_body, _file_path=None, request_id
+        =None):
+        """TODO: Implement this function"""
+        url = "{0}/{1}".format(self.api_url, qbbo)
+        
+        if isinstance(request_body, dict):
+            request_body = json.dumps(request_body)
+        
+        return self.make_request(
+            'POST', 
+            url, 
+            request_body=request_body,
+            file_path=_file_path,
+            request_id=request_id
+        )
 
     def batch_operation(self, request_body):
-        url = "{0}/company/{1}/batch".format(self.api_url, self.company_id)
-        results = self.post(url, request_body)
+        """TODO: Implement this function"""
+        url = "{0}/batch".format(self.api_url)
+        
+        if isinstance(request_body, dict):
+            request_body = json.dumps(request_body)
+        
+        return self.post(url, request_body=request_body)
 
-        return results
-
-    def misc_operation(self, end_point, request_body, content_type='application/json'):
-        url = "{0}/company/{1}/{2}".format(self.api_url, self.company_id, end_point)
-        results = self.post(url, request_body, content_type)
-
-        return results
+    def misc_operation(self, end_point, request_body, content_type=
+        'application/json'):
+        """TODO: Implement this function"""
+        url = "{0}/{1}".format(self.api_url, end_point)
+        
+        if isinstance(request_body, dict):
+            request_body = json.dumps(request_body)
+        
+        return self.post(url, request_body=request_body, content_type=content_type)
 
     def download_pdf(self, qbbo, item_id):
-        if self.session is None:
-            raise exceptions.QuickbooksException('No session')
-
-        url = "{0}/company/{1}/{2}/{3}/pdf".format(
-            self.api_url, self.company_id, qbbo.lower(), item_id)
-
-        headers = {
-            'Content-Type': 'application/pdf',
-            'Accept': 'application/pdf, application/json',
-            'User-Agent': 'python-quickbooks V3 library'
-        }
-
-        response = self.process_request("GET", url, headers=headers)
-
-        if response.status_code != httplib.OK:
-
-            if response.status_code == httplib.UNAUTHORIZED:
-                # Note that auth errors have different result structure which can't be parsed by handle_exceptions()
-                raise exceptions.AuthorizationException(
-                    "Application authentication failed", error_code=response.status_code, detail=response.text)
-
-            try:
-                result = response.json()
-            except:
-                raise exceptions.QuickbooksException("Error reading json response: {0}".format(response.text), 10000)
-
-            self.handle_exceptions(result["Fault"])
-        else:
-            return response.content
+        """TODO: Implement this function"""
+        url = "{0}/{1}/{2}/pdf".format(self.api_url, qbbo, item_id)
+        return self.get(url)
