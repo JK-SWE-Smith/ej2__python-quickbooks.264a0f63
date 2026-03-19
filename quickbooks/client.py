@@ -52,53 +52,12 @@ class QuickBooks(object):
         """
         If global is disabled, don't set global client instance.
         """
-        if QuickBooks.__use_global:
-            if QuickBooks.__instance is None:
-                QuickBooks.__instance = object.__new__(cls)
-            instance = QuickBooks.__instance
+        if cls.__use_global:
+            if cls.__instance is None:
+                cls.__instance = super(QuickBooks, cls).__new__(cls)
+            return cls.__instance
         else:
-            instance = object.__new__(cls)
-
-        if 'refresh_token' in kwargs:
-            instance.refresh_token = kwargs['refresh_token']
-
-        if 'auth_client' in kwargs:
-            instance.auth_client = kwargs['auth_client']
-
-            if instance.auth_client.environment == Environments.SANDBOX:
-                instance.sandbox = True
-            else:
-                instance.sandbox = False
-
-            refresh_token = instance._start_session()
-            instance.refresh_token = refresh_token
-
-        if 'company_id' in kwargs:
-            instance.company_id = kwargs['company_id']
-
-        # Handle minorversion with default
-        instance.minorversion = kwargs.get('minorversion', instance.MINIMUM_MINOR_VERSION)
-        if 'minorversion' not in kwargs:
-            warnings.warn(
-                'No minor version specified. Defaulting to minimum supported version (75). '
-                'Please specify minorversion explicitly when initializing QuickBooks. '
-                'See: https://blogs.intuit.com/2025/01/21/changes-to-our-accounting-api-that-may-impact-your-application/',
-                DeprecationWarning)
-        elif instance.minorversion < instance.MINIMUM_MINOR_VERSION:
-            warnings.warn(
-                f'Minor Version {instance.minorversion} is no longer supported. Minimum supported version is {instance.MINIMUM_MINOR_VERSION}. '
-                'See: https://blogs.intuit.com/2025/01/21/changes-to-our-accounting-api-that-may-impact-your-application/',
-                DeprecationWarning)
-
-        instance.invoice_link = kwargs.get('invoice_link', False)
-
-        if 'verifier_token' in kwargs:
-            instance.verifier_token = kwargs.get('verifier_token')
-
-        if 'use_decimal' in kwargs:
-            instance.use_decimal = kwargs.get('use_decimal')
-
-        return instance
+            return super(QuickBooks, cls).__new__(cls)
 
     def _start_session(self):
         if self.auth_client.access_token is None:
