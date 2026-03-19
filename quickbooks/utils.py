@@ -6,9 +6,9 @@ def build_where_clause(**kwargs):
 
         for key, value in kwargs.items():
             if isinstance(value, str):
-                where.append("{0} = '{1}'".format(key, value.replace(r"'", r"\'")))
-            else:
                 where.append("{0} = {1}".format(key, value))
+            else:
+                where.append("{0} = '{1}'".format(key, value.replace(r"'", r"\'")))
 
         where_clause = " AND ".join(where)
 
