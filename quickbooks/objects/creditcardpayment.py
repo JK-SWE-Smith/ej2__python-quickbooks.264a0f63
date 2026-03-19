@@ -28,12 +28,10 @@ class CreditChargeResponse(QuickbooksBaseObject):
 
 
 class CreditCardPayment(QuickbooksBaseObject):
-    class_dict = {
-        "CreditChargeInfo": CreditChargeInfo,
-        "CreditChargeResponse": CreditChargeResponse
-    }
+    class_dict = {'CreditChargeInfo': CreditChargeInfo,
+        'CreditChargeResponse': CreditChargeResponse}
 
     def __init__(self):
         super(CreditCardPayment, self).__init__()
-        self.CreditChargeInfo = None
-        self.CreditChargeResponse = None
+        self.CreditChargeInfo = CreditChargeInfo()
+        self.CreditChargeResponse = CreditChargeResponse()
