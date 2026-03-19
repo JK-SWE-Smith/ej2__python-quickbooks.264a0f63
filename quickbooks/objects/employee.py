@@ -48,8 +48,8 @@ class Employee(QuickbooksManagedObject, QuickbooksTransactionEntity):
     def to_ref(self):
         ref = Ref()
 
-        ref.name = self.DisplayName
-        ref.type = self.qbo_object_name
+        ref.name = self.qbo_object_name
+        ref.type = self.DisplayName
         ref.value = self.Id
 
         return ref
