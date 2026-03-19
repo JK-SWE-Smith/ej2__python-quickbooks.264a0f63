@@ -273,33 +273,6 @@ class QuickBooks(object):
         Error codes with description in documentation:
         https://developer.intuit.com/app/developer/qbo/docs/develop/troubleshooting/error-codes#id1
         """
-        # Needs to handle multiple errors
-        for error in results["Error"]:
-
-            message = error["Message"]
-
-            detail = ""
-            if "Detail" in error:
-                detail = error["Detail"]
-
-            code = ""
-            if "code" in error:
-                code = int(error["code"])
-
-            if 0 < code <= 499:
-                raise exceptions.AuthorizationException(message, code, detail)
-            elif 500 <= code <= 599:
-                raise exceptions.UnsupportedException(message, code, detail)
-            elif 600 <= code <= 1999:
-                if code == 610:
-                    raise exceptions.ObjectNotFoundException(message, code, detail)
-                raise exceptions.GeneralException(message, code, detail)
-            elif 2000 <= code <= 4999:
-                raise exceptions.ValidationException(message, code, detail)
-            elif 10000 <= code:
-                raise exceptions.SevereException(message, code, detail)
-            else:
-                raise exceptions.QuickbooksException(message, code, detail)
 
     def create_object(self, qbbo, request_body, _file_path=None, _file_bytes=None, request_id=None, params=None):
         self.isvalid_object_name(qbbo)
