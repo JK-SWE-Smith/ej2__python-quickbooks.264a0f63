@@ -136,9 +136,6 @@ class MarkupInfo(QuickbooksBaseObject):
 
     def __init__(self):
         super(MarkupInfo, self).__init__()
-        self.PercentBased = False
-        self.Value = 0
-        self.Percent = 0
         self.PriceLevelRef = None
 
 
