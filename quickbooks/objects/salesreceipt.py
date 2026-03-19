@@ -77,4 +77,4 @@ class SalesReceipt(DeleteMixin, QuickbooksPdfDownloadable, QuickbooksManagedObje
         self.LinkedTxn = []
 
     def __str__(self):
-        return str(self.TotalAmt)
+        return "SalesReceipt {} - {}".format(self.DocNumber, self.TotalAmt)
