@@ -85,7 +85,7 @@ class JournalEntry(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEn
         self.DocNumber = ""
         self.PrivateNote = ""
         self.TotalAmt = 0
-        self.ExchangeRate = 1
+        self.ExchangeRate = 0
         self.Line = []
         self.TxnTaxDetail = None
 
