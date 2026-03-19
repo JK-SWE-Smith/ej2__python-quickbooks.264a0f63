@@ -177,9 +177,6 @@ class VoidMixin(object):
         if not self.Id:
             raise QuickbooksException('Cannot void unsaved object')
 
-        endpoint = self.qbo_object_name.lower()
-        url = "{0}/company/{1}/{2}".format(qb.api_url, qb.company_id, endpoint)
-
         data = self.get_void_data()
         params = self.get_void_params()
         results = qb.post(url, json.dumps(data, cls=DecimalEncoder), params=params)
