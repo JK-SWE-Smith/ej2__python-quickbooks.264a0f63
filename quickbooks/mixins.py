@@ -313,15 +313,6 @@ class ListMixin(object):
         if where_clause:
             where_clause = "WHERE " + where_clause
 
-        if order_by:
-            order_by = " ORDERBY " + order_by
-
-        if start_position != "":
-            start_position = " STARTPOSITION " + str(start_position)
-
-        if max_results:
-            max_results = " MAXRESULTS " + str(max_results)
-
         select = "SELECT * FROM {0} {1}{2}{3}{4}".format(
             cls.qbo_object_name, where_clause, order_by, start_position, max_results)
 
