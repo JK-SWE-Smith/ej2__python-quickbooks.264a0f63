@@ -10,7 +10,7 @@ class CreditChargeInfo(QuickbooksBaseObject):
         self.Type = ""
         self.NameOnAcct = ""
         self.CcExpiryMonth = 0
-        self.CcExpiryYear = 0
+        self.CcExpiryYear = 2000
         self.BillAddrStreet = ""
         self.PostalCode = ""
         self.Amount = 0
