@@ -94,16 +94,29 @@ class ReadMixin(object):
     qbo_json_object_name = ""
 
     @classmethod
-    def get(cls, id, qb=None, params=None):
-        if not qb:
-            qb = QuickBooks()
+    class ReadMixin(object):
+        qbo_object_name = ""
+        qbo_json_object_name = ""
 
-        json_data = qb.get_single_object(cls.qbo_object_name, pk=id, params=params)
+        @classmethod
+        def get(cls, id, qb=None, params=None):
+            """Retrieve a single object by ID"""
+            if not qb:
+                qb = QuickBooks()
 
-        if cls.qbo_json_object_name != '':
-            return cls.from_json(json_data[cls.qbo_json_object_name])
-        else:
-            return cls.from_json(json_data[cls.qbo_object_name])
+            endpoint = "{0}/company/{1}/{2}/{3}".format(
+                qb.api_url, 
+                qb.company_id, 
+                cls.qbo_object_name.lower(), 
+                id
+            )
+        
+            json_data = qb.get(endpoint, params or {})
+        
+            if cls.qbo_json_object_name:
+                return cls.from_json(json_data[cls.qbo_json_object_name])
+            else:
+                return cls.from_json(json_data[cls.qbo_object_name])
 
 
 class SendMixin(object):
