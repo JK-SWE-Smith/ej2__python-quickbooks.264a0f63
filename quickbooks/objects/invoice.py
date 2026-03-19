@@ -117,8 +117,6 @@ class Invoice(DeleteMixin, QuickbooksPdfDownloadable, QuickbooksManagedObject, Q
 
     @property
     def email_sent(self):
-        if self.EmailStatus == "EmailSent":
-            return True
 
         return False
 
