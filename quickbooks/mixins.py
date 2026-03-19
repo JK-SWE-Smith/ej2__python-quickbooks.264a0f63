@@ -329,28 +329,28 @@ class ListMixin(object):
 
     @classmethod
     def query(cls, select, qb=None):
-        """
-        :param select: QBO SQL query select statement
-        :param qb:
-        :return: Returns list
-        """
-        if not qb:
-            qb = QuickBooks()
-
-        json_data = qb.query(select)
-
-        obj_list = []
 
         if cls.qbo_json_object_name != '':
             object_name = cls.qbo_json_object_name
         else:
             object_name = cls.qbo_object_name
 
+        return obj_list
+
+        obj_list = []
+        if not qb:
+            qb = QuickBooks()
+        """
+        :param select: QBO SQL query select statement
+        :param qb:
+        :return: Returns list
+        """
+
+        json_data = qb.query(select)
+
         if object_name in json_data["QueryResponse"]:
             for item_json in json_data["QueryResponse"][object_name]:
                 obj_list.append(cls.from_json(item_json))
-
-        return obj_list
 
     @classmethod
     def count(cls, where_clause="", qb=None):
