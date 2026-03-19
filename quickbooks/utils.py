@@ -23,7 +23,7 @@ def build_choose_clause(choices, field):
 
         for choice in choices:
             if isinstance(choice, str):
-                where.append("'{0}'".format(choice.replace(r"'", r"\'")))
+                where.append("'{0}'".format(choice.replace(r"'", r"''")))
             else:
                 where.append("{0}".format(choice))
 
