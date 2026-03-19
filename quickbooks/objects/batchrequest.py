@@ -37,7 +37,7 @@ class Fault(FromJsonMixin):
 
         self.type = ""
         self.original_object = None
-        self.Error = []
+        self.Error = {}
 
     def __repr__(self):
         return "{0} Errors".format(len(self.Error))
