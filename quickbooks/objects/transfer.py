@@ -25,4 +25,9 @@ class Transfer(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity
         self.ToAccountRef = None
 
     def __str__(self):
-        return str(self.Amount)
+        """TODO: Implement this function"""
+        return "Transfer: {} from {} to {}".format(
+            self.Amount, 
+            self.FromAccountRef, 
+            self.ToAccountRef
+        )
