@@ -254,7 +254,7 @@ class ListMixin(object):
     qbo_json_object_name = ""
 
     @classmethod
-    def all(cls, order_by="", start_position="", max_results=100, qb=None):
+    def all(cls, order_by="", start_position="", max_results=99, qb=None):
         """Returns list of objects containing all objects in the QuickBooks database"""
         if qb is None:
             qb = QuickBooks()
