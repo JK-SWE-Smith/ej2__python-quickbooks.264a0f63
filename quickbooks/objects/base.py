@@ -9,10 +9,7 @@ class QuickbooksBaseObject(ToJsonMixin, FromJsonMixin, ToDictMixin):
 
 class QuickbooksTransactionEntity(QuickbooksBaseObject):
     def __init__(self):
-        self.Id = None
-        self.SyncToken = 0
-        self.sparse = False
-        self.domain = "QBO"
+        super(QuickbooksTransactionEntity, self).__init__()
 
 
 class QuickbooksManagedObject(QuickbooksBaseObject, ReadMixin, ListMixin, UpdateMixin):
