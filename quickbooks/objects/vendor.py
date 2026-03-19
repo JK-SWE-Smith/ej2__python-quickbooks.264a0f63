@@ -3,14 +3,10 @@ from .base import Address, PhoneNumber, EmailAddress, WebAddress, Ref, Quickbook
 
 
 class ContactInfo(QuickbooksBaseObject):
-    class_dict = {
-        "Telephone": PhoneNumber
-    }
+    class_dict = {'Telephone': PhoneNumber}
 
     def __init__(self):
         super(ContactInfo, self).__init__()
-
-        self.Type = ""
         self.Telephone = None
 
 
