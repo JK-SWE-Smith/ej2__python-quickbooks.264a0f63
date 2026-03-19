@@ -60,7 +60,8 @@ class BatchItemResponse(FromJsonMixin):
     def set_object(self, obj):
         self.class_dict[obj.qbo_object_name] = obj
         setattr(self, obj.qbo_object_name, obj)
-        self._original_object = obj
+        if not hasattr(self, '_original_object'):
+            self._original_object = obj
 
     def get_object(self):
         return self._original_object
