@@ -111,7 +111,7 @@ class SendMixin(object):
         if not qb:
             qb = QuickBooks()
 
-        end_point = "{0}/{1}/send".format(self.qbo_object_name.lower(), self.Id)
+        end_point = "{0}/{1}/send".format(self.qbo_object_name, self.Id)
 
         if send_to:
             send_to = quote(send_to, safe='')
