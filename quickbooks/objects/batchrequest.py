@@ -72,7 +72,7 @@ class BatchResponse(object):
         self.batch_responses = []
         self.original_list = []
         self.successes = []
-        self.faults = []
+        self.faults = self.batch_responses
 
 
 class BatchItemRequest(ToJsonMixin):
