@@ -17,7 +17,7 @@ class Term(QuickbooksManagedObject, QuickbooksTransactionEntity):
         super(Term, self).__init__()
         self.Name = ""
         self.Active = True
-        self.Type = None  # Readonly
+        self.Type = None
         self.DiscountPercent = None
         self.DueDays = None
         self.DiscountDays = None
@@ -33,6 +33,6 @@ class Term(QuickbooksManagedObject, QuickbooksTransactionEntity):
 
         ref.name = self.Name
         ref.type = self.qbo_object_name
-        ref.value = self.Id
+        ref.value = self.Name
 
         return ref
