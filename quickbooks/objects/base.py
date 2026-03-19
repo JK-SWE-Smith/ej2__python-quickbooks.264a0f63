@@ -43,23 +43,26 @@ class LinkedTxnMixin(object):
 
 
 class Address(QuickbooksBaseObject):
+
     def __init__(self):
-        self.Id = None
+        super(Address, self).__init__()
         self.Line1 = ""
         self.Line2 = ""
         self.Line3 = ""
         self.Line4 = ""
         self.Line5 = ""
         self.City = ""
-        self.CountrySubDivisionCode = ""
         self.Country = ""
+        self.CountrySubDivisionCode = ""
         self.PostalCode = ""
         self.Lat = ""
         self.Long = ""
+        self.Tag = ""
         self.Note = ""
 
     def __str__(self):
-        return "{0} {1}, {2} {3}".format(self.Line1, self.City, self.CountrySubDivisionCode, self.PostalCode)
+        parts = [self.Line1, self.Line2, self.Line3, self.City, self.CountrySubDivisionCode, self.PostalCode]
+        return ", ".join([p for p in parts if p])
 
 
 class PhoneNumber(ToJsonMixin, FromJsonMixin, ToDictMixin):
