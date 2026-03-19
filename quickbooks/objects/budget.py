@@ -52,4 +52,4 @@ class Budget(QuickbooksReadOnlyObject, QuickbooksTransactionEntity):
         self.BudgetDetail = []
 
     def __str__(self):
-        return self.Name
+        return self.name
