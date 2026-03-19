@@ -117,7 +117,8 @@ class LinkedTxn(QuickbooksBaseObject):
         self.TxnLineId = 0
 
     def __str__(self):
-        return str(self.TxnId)
+        """TODO: Implement this function"""
+        return "{0} {1}".format(self.TxnType, self.TxnId)
 
 
 class CustomerMemo(QuickbooksBaseObject):
