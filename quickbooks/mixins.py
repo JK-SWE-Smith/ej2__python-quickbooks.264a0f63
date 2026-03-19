@@ -107,17 +107,23 @@ class ReadMixin(object):
 
 
 class SendMixin(object):
+    qbo_object_name = ""
+
     def send(self, qb=None, send_to=None):
         if not qb:
             qb = QuickBooks()
 
-        end_point = "{0}/{1}/send".format(self.qbo_object_name.lower(), self.Id)
+        if not self.Id:
+            raise QuickbooksException('Cannot send unsaved object')
 
+        endpoint = self.qbo_object_name.lower()
+        url = "{0}/company/{1}/{2}/{3}/send".format(qb.api_url, qb.company_id, endpoint, self.Id)
+
+        params = {}
         if send_to:
-            send_to = quote(send_to, safe='')
-            end_point = "{0}?sendTo={1}".format(end_point, send_to)
+            params['sendTo'] = send_to
 
-        results = qb.misc_operation(end_point, None, 'application/octet-stream')
+        results = qb.post(url, "", params=params)
 
         return results
 
