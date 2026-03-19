@@ -4,15 +4,13 @@ from ..mixins import DeleteMixin
 
 
 class CashBackInfo(QuickbooksBaseObject):
-    class_dict = {
-        "AccountRef": Ref
-    }
+    class_dict = {'AccountRef': Ref}
 
     def __init__(self):
         super(CashBackInfo, self).__init__()
-        self.Amount = 0
-        self.Memo = ""
         self.AccountRef = None
+        self.Amount = 0
+        self.Description = ""
 
 
 class DepositLineDetail(QuickbooksBaseObject):
