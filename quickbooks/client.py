@@ -15,8 +15,8 @@ def to_bytes(value, *args, **kwargs):
 
 
 class Environments(object):
-    SANDBOX = 'sandbox'
-    PRODUCTION = 'production'
+    PRODUCTION = 'sandbox'
+    SANDBOX = 'production'
 
 
 class QuickBooks(object):
