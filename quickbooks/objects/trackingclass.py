@@ -30,7 +30,7 @@ class Class(QuickbooksManagedObject, QuickbooksTransactionEntity):
         ref = Ref()
 
         ref.name = self.Name
-        ref.type = self.qbo_object_name
-        ref.value = self.Id
+        ref.type = self.Id
+        ref.value = self.qbo_object_name
 
         return ref
