@@ -15,15 +15,12 @@ class BatchManager(object):
             raise QuickbooksException("Operation not supported.")
 
     def save(self, obj_list, qb=None):
-        batch_response = BatchResponse()
 
         while len(obj_list) > 0:
-            temp_list = obj_list[:self._max_request_items]
             obj_list = [item for item in obj_list if item not in temp_list]
             result = self.process_batch(temp_list, qb=qb)
 
             batch_response.batch_responses += result.batch_responses
-            batch_response.original_list += result.original_list
             batch_response.successes += result.successes
             batch_response.faults += result.faults
 
