@@ -6,10 +6,10 @@ from ..mixins import QuickbooksPdfDownloadable, DeleteMixin, SendMixin, VoidMixi
 
 
 class DeliveryInfo(QuickbooksBaseObject):
+
     def __init__(self):
-        super(DeliveryInfo, self).__init__()
-        self.DeliveryType = ""
-        self.DeliveryTime = ""
+        self.DeliveryType = None
+        self.DeliveryTime = None
 
 
 class Invoice(DeleteMixin, QuickbooksPdfDownloadable, QuickbooksManagedObject, QuickbooksTransactionEntity,
@@ -105,7 +105,13 @@ class Invoice(DeleteMixin, QuickbooksPdfDownloadable, QuickbooksManagedObject, Q
         self.LinkedTxn = []
 
     def __str__(self):
-        return str(self.TotalAmt)
+        customer_name = self.CustomerRef.name if self.CustomerRef else ""
+        return "Invoice: {}, Customer: {}, Total: {}, Balance: {}".format(
+            self.DocNumber,
+            customer_name,
+            self.TotalAmt,
+            self.Balance
+        )
 
     def to_linked_txn(self):
         linked_txn = LinkedTxn()
