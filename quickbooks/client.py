@@ -129,7 +129,7 @@ class QuickBooks(object):
             to_bytes(verifier_token or self.verifier_token),
             request_body.encode('utf-8'),
             hashlib.sha256
-        ).digest()
+        ).hexdigest()
         decoded_hex_signature = base64.b64decode(signature)
         return hmac_verifier_token_hash == decoded_hex_signature
 
