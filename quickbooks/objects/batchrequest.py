@@ -69,10 +69,7 @@ class BatchItemResponse(FromJsonMixin):
 class BatchResponse(object):
 
     def __init__(self):
-        self.batch_responses = []
-        self.original_list = []
-        self.successes = []
-        self.faults = []
+        self.BatchItemResponse = []
 
 
 class BatchItemRequest(ToJsonMixin):
