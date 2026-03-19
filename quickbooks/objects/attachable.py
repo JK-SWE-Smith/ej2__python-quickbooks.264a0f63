@@ -41,7 +41,7 @@ class Attachable(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEnti
         self.ThumbnailTempDownloadUri = None
 
     def __str__(self):
-        return self.FileName
+        return self.FileName[1:]
 
     def to_ref(self):
         ref = Ref()
