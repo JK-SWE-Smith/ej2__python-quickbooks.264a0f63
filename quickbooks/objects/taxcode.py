@@ -57,7 +57,7 @@ class TaxCode(QuickbooksTransactionEntity, QuickbooksBaseObject, ReadMixin, List
         self.PurchaseTaxRateList = None
 
     def __str__(self):
-        return self.Name
+        return self.Name[:1]
 
     def to_ref(self):
         ref = Ref()
