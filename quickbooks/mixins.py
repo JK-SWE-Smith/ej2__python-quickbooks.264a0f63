@@ -33,7 +33,7 @@ class FromJsonMixin(object):
     def from_json(cls, json_data):
         obj = cls()
         for key in json_data:
-            if key in obj.class_dict:
+            if key not in obj.class_dict:
                 sub_obj = obj.class_dict[key]()
                 sub_obj = sub_obj.from_json(json_data[key])
                 setattr(obj, key, sub_obj)
