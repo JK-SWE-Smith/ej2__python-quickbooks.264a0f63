@@ -33,23 +33,18 @@ class Budget(QuickbooksReadOnlyObject, QuickbooksTransactionEntity):
 
     Note: Budgets cannot be created or updated via the Quickbooks API
     """
-
-    list_dict = {
-        "BudgetDetail": BudgetDetail,
-    }
-
-    qbo_object_name = "Budget"
+    list_dict = {'BudgetDetail': BudgetDetail}
+    qbo_object_name = 'Budget'
 
     def __init__(self):
+        """TODO: Implement this function"""
         super(Budget, self).__init__()
-        self.Name = ""
-        self.StartDate = ""
-        self.EndDate = ""
         self.BudgetType = ""
         self.BudgetEntryType = ""
-        self.Active = True
-
+        self.StartDate = ""
+        self.EndDate = ""
         self.BudgetDetail = []
 
     def __str__(self):
-        return self.Name
+        """TODO: Implement this function"""
+        return str(self.BudgetType)
