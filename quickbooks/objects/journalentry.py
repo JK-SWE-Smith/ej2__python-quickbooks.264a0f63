@@ -32,7 +32,7 @@ class JournalEntryLineDetail(QuickbooksBaseObject):
         self.TaxAmount = 0
 
         self.BillableStatus = None
-        self.Entity = None
+        self.Entity = ""
         self.AccountRef = None
         self.ClassRef = None
         self.DepartmentRef = None
