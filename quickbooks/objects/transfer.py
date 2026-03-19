@@ -2,27 +2,20 @@ from .base import Ref, QuickbooksManagedObject, QuickbooksTransactionEntity, Lin
 from ..mixins import DeleteMixin
 
 
-class Transfer(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity, LinkedTxnMixin):
+class Transfer(DeleteMixin, QuickbooksManagedObject,
+    QuickbooksTransactionEntity, LinkedTxnMixin):
     """
     QBO definition: A Transfer represents a transaction where funds are moved between two accounts from the
     company's QuickBooks chart of accounts.
     """
-    class_dict = {
-        "FromAccountRef": Ref,
-        "ToAccountRef": Ref,
-    }
-
-    qbo_object_name = "Transfer"
+    class_dict = {'FromAccountRef': Ref, 'ToAccountRef': Ref}
+    qbo_object_name = 'Transfer'
 
     def __init__(self):
-        super(Transfer, self).__init__()
-        self.Amount = 0
-        self.TxnDate = None
-        self.PrivateNote = None
-        self.TxnSource = None
-
+        """Initialize Transfer object"""
         self.FromAccountRef = None
         self.ToAccountRef = None
 
     def __str__(self):
-        return str(self.Amount)
+        """Return string representation of Transfer"""
+        return "Transfer"
