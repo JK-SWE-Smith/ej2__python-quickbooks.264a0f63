@@ -163,7 +163,7 @@ class QuickBooks(object):
             params = {}
 
         params['minorversion'] = self.minorversion
-        
+    
         if request_id:
             params['requestid'] = request_id
 
@@ -222,14 +222,6 @@ class QuickBooks(object):
         if req.status_code == httplib.UNAUTHORIZED:
             raise exceptions.AuthorizationException(
                 "Application authentication failed", error_code=req.status_code, detail=req.text)
-
-        try:
-            if (self.use_decimal):
-                result = json.loads(req.text, parse_float=decimal.Decimal)
-            else:
-                result = json.loads(req.text)
-        except:
-            raise exceptions.QuickbooksException("Error reading json response: {0}".format(req.text), 10000)
 
         if "Fault" in result:
             self.handle_exceptions(result["Fault"])
