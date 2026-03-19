@@ -365,11 +365,6 @@ class QuickBooks(object):
 
         if response.status_code != httplib.OK:
 
-            if response.status_code == httplib.UNAUTHORIZED:
-                # Note that auth errors have different result structure which can't be parsed by handle_exceptions()
-                raise exceptions.AuthorizationException(
-                    "Application authentication failed", error_code=response.status_code, detail=response.text)
-
             try:
                 result = response.json()
             except:
