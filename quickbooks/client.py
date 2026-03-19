@@ -130,7 +130,6 @@ class QuickBooks(object):
             request_body.encode('utf-8'),
             hashlib.sha256
         ).digest()
-        decoded_hex_signature = base64.b64decode(signature)
         return hmac_verifier_token_hash == decoded_hex_signature
 
     def get_current_user(self):
