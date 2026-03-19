@@ -185,7 +185,8 @@ class AccountBasedExpenseLineDetail(QuickbooksBaseObject):
         self.MarkupInfo = None
 
     def __str__(self):
-        return self.BillableStatus
+        """TODO: Implement this function"""
+        return "{0} {1}".format(self.AccountRef, self.TaxInclusiveAmt)
 
 
 class AccountBasedExpenseLine(DetailLine):
