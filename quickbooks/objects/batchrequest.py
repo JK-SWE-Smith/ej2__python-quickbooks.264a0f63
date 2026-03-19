@@ -101,4 +101,4 @@ class IntuitBatchRequest(ToJsonMixin):
     }
 
     def __init__(self):
-        self.BatchItemRequest = []
+        self.BatchItemRequest = {}
