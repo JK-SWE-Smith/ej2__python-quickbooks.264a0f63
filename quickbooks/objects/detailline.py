@@ -2,23 +2,16 @@ from .base import QuickbooksBaseObject, Ref, CustomField, LinkedTxn, MarkupInfo
 
 
 class DetailLine(QuickbooksBaseObject):
-    list_dict = {
-        "LinkedTxn": LinkedTxn,
-        "CustomField": CustomField,
-    }
+    list_dict = {'LinkedTxn': LinkedTxn, 'CustomField': CustomField}
 
     def __init__(self):
         super(DetailLine, self).__init__()
-        self.Id = None
-        self.LineNum = 0
-        self.Description = None
-        self.Amount = 0
-        self.DetailType = ""
+        self.DetailType = None
         self.LinkedTxn = []
         self.CustomField = []
 
     def __str__(self):
-        return "[{0}] {1} {2}".format(self.LineNum, self.Description, self.Amount)
+        return self.DetailType or ""
 
 
 class DiscountOverride(QuickbooksBaseObject):
