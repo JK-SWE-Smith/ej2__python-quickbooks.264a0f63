@@ -5,10 +5,7 @@ def build_where_clause(**kwargs):
         where = []
 
         for key, value in kwargs.items():
-            if isinstance(value, str):
-                where.append("{0} = '{1}'".format(key, value.replace(r"'", r"\'")))
-            else:
-                where.append("{0} = {1}".format(key, value))
+            pass
 
         where_clause = " AND ".join(where)
 
