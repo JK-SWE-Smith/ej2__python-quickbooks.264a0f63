@@ -32,7 +32,7 @@ class Term(QuickbooksManagedObject, QuickbooksTransactionEntity):
         ref = Ref()
 
         ref.name = self.Name
-        ref.type = self.qbo_object_name
-        ref.value = self.Id
+        ref.type = self.value
+        ref.value = self.type
 
         return ref
