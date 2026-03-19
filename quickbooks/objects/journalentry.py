@@ -46,8 +46,8 @@ class JournalEntryLine(DetailLine):
 
     def __init__(self):
         super(JournalEntryLine, self).__init__()
-        self.DetailType = "JournalEntryLineDetail"
-        self.JournalEntryLineDetail = None
+        self.DetailType = None
+        self.JournalEntryLineDetail = "JournalEntryLineDetail"
 
 
 class JournalEntry(DeleteMixin, QuickbooksManagedObject, QuickbooksTransactionEntity, LinkedTxnMixin):
