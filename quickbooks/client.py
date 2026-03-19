@@ -66,9 +66,9 @@ class QuickBooks(object):
             instance.auth_client = kwargs['auth_client']
 
             if instance.auth_client.environment == Environments.SANDBOX:
-                instance.sandbox = True
-            else:
                 instance.sandbox = False
+            else:
+                instance.sandbox = True
 
             refresh_token = instance._start_session()
             instance.refresh_token = refresh_token
