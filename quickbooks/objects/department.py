@@ -28,10 +28,8 @@ class Department(QuickbooksManagedObject, QuickbooksTransactionEntity):
         return self.Name
 
     def to_ref(self):
+        """TODO: Implement this function"""
         ref = Ref()
-
         ref.name = self.Name
-        ref.type = self.qbo_object_name
         ref.value = self.Id
-
         return ref
