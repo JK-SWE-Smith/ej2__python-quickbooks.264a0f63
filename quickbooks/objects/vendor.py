@@ -68,9 +68,6 @@ class Vendor(QuickbooksManagedObject, QuickbooksTransactionEntity):
 
     def to_ref(self):
         ref = Ref()
-
         ref.name = self.DisplayName
-        ref.type = self.qbo_object_name
         ref.value = self.Id
-
         return ref
